@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesignBase 5–9 — Курс графического и веб-дизайна (68 ч)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            surface: '#FFFFFF',
+            ink: '#111827',
+            muted: '#6B7280',
+            line: '#E5E7EB',
+            accent: '#2563EB',
+            accentHover: '#1D4ED8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAFA;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Тонкий скроллбар для боковой панели */
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #E5E7EB;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #D1D5DB;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-canvas text-ink selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Верхняя навигация -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-sidebar-btn" class="lg:hidden p-2 -ml-2 rounded-lg text-muted hover:text-ink hover:bg-gray-100 hidden" aria-label="Открыть список уроков">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="#/" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-ink text-white flex items-center justify-center font-bold text-sm tracking-tight group-hover:bg-accent transition-colors">
+            DB
+          </div>
+          <div class="leading-tight">
+            <div class="font-semibold text-sm text-ink tracking-tight">DesignBase</div>
+            <div class="text-[11px] text-muted">5–9 классы · 68 ч</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Основные ссылки -->
+      <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+        <a href="#/" data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Обзор курса</a>
+        <a href="#/theory" data-nav="theory" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Теория</a>
+        <a href="#/practice" data-nav="practice" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Практика</a>
+        <a href="#/project" data-nav="project" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Итоговый проект</a>
+      </nav>
+
+      <!-- Индикатор прогресса в шапке -->
+      <div class="flex items-center gap-3">
+        <a href="#/" class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-line bg-canvas hover:border-gray-300 transition-colors">
+          <div class="w-20 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-accent rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="header-progress-text" class="text-xs font-semibold text-ink">0%</span>
+        </a>
+        <!-- Мобильное меню навигации -->
+        <button id="mobile-nav-toggle" class="md:hidden p-2 rounded-lg border border-line text-ink hover:bg-gray-50" aria-label="Меню">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-nav-menu" class="hidden md:hidden border-t border-line bg-white px-4 py-3 space-y-1">
+      <a href="#/" data-nav="home" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium">Обзор курса</a>
+      <a href="#/theory" data-nav="theory" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium">Теория</a>
+      <a href="#/practice" data-nav="practice" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium">Практика</a>
+      <a href="#/project" data-nav="project" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium">Итоговый проект</a>
+    </div>
+  </header>
+
+  <!-- Мобильный оверлей для боковой панели уроков -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/30 z-40 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+  <!-- Основной контейнер -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="flex gap-8 items-start">
+      <!-- Боковая панель уроков (видна на страницах уроков теории и практики) -->
+      <aside id="lesson-sidebar" class="hidden fixed lg:sticky top-16 lg:top-24 left-0 z-50 lg:z-10 w-72 lg:w-64 xl:w-72 h-[calc(100vh-4rem)] lg:h-[calc(100vh-7.5rem)] bg-white lg:bg-transparent border-r lg:border-r-0 border-line p-4 lg:p-0 overflow-y-auto custom-scroll shrink-0">
+        <!-- Заполняется из JS -->
+      </aside>
+
+      <!-- Главная область контента -->
+      <main id="app" class="flex-1 min-w-0 fade-in">
+        <!-- Заполняется из JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Футер -->
+  <footer class="border-t border-line bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div>DesignBase · Программа курса «Графический и веб-дизайн» для 5–9 классов (68 ак. часов)</div>
+      <div class="flex items-center gap-4">
+        <button onclick="openExportModal()" class="hover:text-ink transition-colors underline underline-offset-4">Экспорт прогресса</button>
+        <button onclick="openResetModal()" class="hover:text-red-600 transition-colors underline underline-offset-4">Сбросить прогресс</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Контейнер уведомлений (Toast) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Модальное окно (для экспорта и сброса прогресса без alert/confirm) -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] hidden items-center justify-center p-4">
+    <div id="modal-box" class="bg-white border border-line rounded-2xl max-w-md w-full p-6 shadow-xl">
+      <!-- Заполняется из JS -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ДАННЫЕ КУРСА: 6 МОДУЛЕЙ И 34 ПОЛНОЦЕННЫХ ЗАНЯТИЯ (68 ЧАСОВ)
+    // =========================================================================
+
+    const MODULES = [
+      {
+        id: 1,
+        title: 'Визуальный язык и композиция',
+        short: 'Композиция',
+        hours: 10,
+        lessonsCount: 5,
+        tagBg: 'bg-blue-50',
+        tagText: 'text-blue-700',
+        tagBorder: 'border-blue-200',
+        desc: 'Знакомимся с Figma, учимся управлять взглядом зрителя, выстраивать иерархию, воздух, баланс и модульные сетки.',
+      },
+      {
+        id: 2,
+        title: 'Цвет и типографика',
+        short: 'Цвет и шрифт',
+        hours: 12,
+        lessonsCount: 6,
+        tagBg: 'bg-violet-50',
+        tagText: 'text-violet-700',
+        tagBorder: 'border-violet-200',
+        desc: 'Осваиваем круг Иттена, правило 60–30–10, подбор шрифтовых пар, вёрстку текста, работу с фото и масками.',
+      },
+      {
+        id: 3,
+        title: 'Графический дизайн и айдентика',
+        short: 'Айдентика',
+        hours: 14,
+        lessonsCount: 7,
+        tagBg: 'bg-emerald-50',
+        tagText: 'text-emerald-700',
+        tagBorder: 'border-emerald-200',
+        desc: 'Рисуем вектор пером, собираем иконки, придумываем логотип, оформляем гайдлайн, мерч на мокапах и упаковку.',
+      },
+      {
+        id: 4,
+        title: 'Веб-дизайн и основы UX',
+        short: 'Веб и UX',
+        hours: 12,
+        lessonsCount: 6,
+        tagBg: 'bg-amber-50',
+        tagText: 'text-amber-700',
+        tagBorder: 'border-amber-200',
+        desc: 'Проектируем 12-колоночную сетку, путь пользователя, вайрфреймы, анатомию лендинга, UI-кит и мобильный адаптив.',
+      },
+      {
+        id: 5,
+        title: 'UI-стилистика и интерактив',
+        short: 'UI и прототип',
+        hours: 8,
+        lessonsCount: 4,
+        tagBg: 'bg-rose-50',
+        tagText: 'text-rose-700',
+        tagBorder: 'border-rose-200',
+        desc: 'Разбираем минимализм, Bento UI и необрутализм, собираем мудборды, кликабельные прототипы и кейсы для портфолио.',
+      },
+      {
+        id: 6,
+        title: 'Итоговый проект: Бренд + Сайт',
+        short: 'Итоговый проект',
+        hours: 12,
+        lessonsCount: 6,
+        tagBg: 'bg-slate-100',
+        tagText: 'text-slate-800',
+        tagBorder: 'border-slate-300',
+        desc: 'Проходим полный цикл создания собственного бренда и кликабельного лендинга от идеи до 3-минутной защиты.',
+      },
+    ];
+
+    // =========================================================================
+    // 2. БИБЛИОТЕКА КАСТОМНЫХ SVG-СХЕМ И ИЛЛЮСТРАЦИЙ
+    // =========================================================================
+
+    const SVG_DIAGRAMS = {
+      figma_basics: `
+        <svg viewBox="0 0 640 260" class="w-full h-auto rounded-xl border border-line bg-white">
+          <rect x="0" y="0" width="640" height="36" fill="#F9FAFB"/>
+          <line x1="0" y1="36" x2="640" y2="36" stroke="#E5E7EB"/>
+          <circle cx="20" cy="18" r="5" fill="#E5E7EB"/><circle cx="36" cy="18" r="5" fill="#E5E7EB"/><circle cx="52" cy="18" r="5" fill="#E5E7EB"/>
+          <rect x="240" y="10" width="160" height="16" rx="4" fill="#EEF2FF"/>
+          <text x="320" y="22" text-anchor="middle" font-size="10" fill="#2563EB" font-weight="600">Figma · Рабочая область</text>
+          <!-- Левая панель слоёв -->
+          <rect x="0" y="36" width="130" height="224" fill="#FFFFFF"/>
+          <line x1="130" y1="36" x2="130" y2="260" stroke="#E5E7EB"/>
+          <text x="16" y="58" font-size="10" font-weight="700" fill="#111827">Слои (Layers)</text>
+          <rect x="16" y="70" width="98" height="20" rx="4" fill="#EFF6FF"/>
+          <text x="24" y="83" font-size="10" fill="#2563EB" font-weight="600"># Frame 1</text>
+          <text x="30" y="106" font-size="10" fill="#6B7280">□ Rectangle</text>
+          <text x="30" y="124" font-size="10" fill="#6B7280">○ Ellipse</text>
+          <text x="30" y="142" font-size="10" fill="#6B7280">T Заголовок</text>
+          <!-- Холст -->
+          <rect x="131" y="37" width="368" height="223" fill="#FAFAFA"/>
+          <rect x="215" y="64" width="200" height="160" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="215" y="56" font-size="10" fill="#2563EB" font-weight="600">Frame 1080×1080 (F)</text>
+          <rect x="235" y="84" width="70" height="70" rx="8" fill="#111827"/>
+          <circle cx="355" cy="119" r="35" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-width="1.5"/>
+          <rect x="235" y="174" width="160" height="12" rx="3" fill="#E5E7EB"/>
+          <rect x="235" y="194" width="100" height="10" rx="3" fill="#F3F4F6"/>
+          <!-- Правая панель свойств -->
+          <rect x="500" y="36" width="140" height="224" fill="#FFFFFF"/>
+          <line x1="500" y1="36" x2="500" y2="260" stroke="#E5E7EB"/>
+          <text x="516" y="58" font-size="10" font-weight="700" fill="#111827">Свойства (Design)</text>
+          <text x="516" y="80" font-size="9" fill="#6B7280">W: 1080   H: 1080</text>
+          <line x1="516" y1="92" x2="624" y2="92" stroke="#F3F4F6"/>
+          <text x="516" y="110" font-size="9" font-weight="600" fill="#111827">Fill (Заливка)</text>
+          <rect x="516" y="118" width="14" height="14" rx="3" fill="#2563EB"/>
+          <text x="536" y="129" font-size="9" fill="#6B7280">#2563EB · 100%</text>
+          <text x="516" y="156" font-size="9" font-weight="600" fill="#111827">Stroke (Обводка)</text>
+          <rect x="516" y="164" width="108" height="18" rx="4" fill="#F9FAFB" stroke="#E5E7EB"/>
+          <text x="524" y="176" font-size="9" fill="#6B7280">1px · Inside</text>
+        </svg>
+      `,
+      gutenberg: `
+        <svg viewBox="0 0 640 280" class="w-full h-auto rounded-xl border border-line bg-white">
+          <rect x="40" y="24" width="560" height="232" rx="10" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <line x1="320" y1="24" x2="320" y2="256" stroke="#E5E7EB" stroke-dasharray="5 5"/>
+          <line x1="40" y1="140" x2="600" y2="140" stroke="#E5E7EB" stroke-dasharray="5 5"/>
+          <!-- Зоны -->
+          <rect x="56" y="40" width="248" height="84" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="72" y="66" font-size="12" font-weight="700" fill="#1D4ED8">1. Первичная зона</text>
+          <text x="72" y="86" font-size="10" fill="#3B82F6">Сюда взгляд падает первым.</text>
+          <text x="72" y="102" font-size="10" fill="#3B82F6">Ставим логотип и главный заголовок.</text>
+
+          <rect x="336" y="40" width="248" height="84" rx="8" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="352" y="66" font-size="12" font-weight="600" fill="#374151">2. Сильная второстепенная</text>
+          <text x="352" y="86" font-size="10" fill="#6B7280">Взгляд скользит вправо: дата,</text>
+          <text x="352" y="102" font-size="10" fill="#6B7280">навигация или подзаголовок.</text>
+
+          <rect x="56" y="156" width="248" height="84" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+          <text x="72" y="182" font-size="12" font-weight="600" fill="#9CA3AF">3. Слабая зона (мёртвая)</text>
+          <text x="72" y="202" font-size="10" fill="#9CA3AF">Сюда смотрят реже всего.</text>
+          <text x="72" y="218" font-size="10" fill="#9CA3AF">Оставляем воздух или мелкий декор.</text>
+
+          <rect x="336" y="156" width="248" height="84" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+          <text x="352" y="182" font-size="12" font-weight="700" fill="#047857">4. Заключительная зона</text>
+          <text x="352" y="202" font-size="10" fill="#059669">Точка выхода взгляда.</text>
+          <text x="352" y="218" font-size="10" fill="#059669">Идеально для кнопки действия (CTA).</text>
+
+          <!-- Стрелка диагонали -->
+          <path d="M 110 85 Q 320 120 510 198" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <polygon points="516,200 504,191 507,203" fill="#2563EB"/>
+        </svg>
+      `,
+      proximity_contrast: `
+        <svg viewBox="0 0 640 250" class="w-full h-auto rounded-xl border border-line bg-white">
+          <!-- Левая: ПЛОХО -->
+          <rect x="24" y="20" width="280" height="210" rx="10" fill="#FEF2F2" stroke="#FECACA"/>
+          <rect x="38" y="32" width="56" height="20" rx="4" fill="#DC2626"/>
+          <text x="66" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">ПЛОХО</text>
+          <rect x="44" y="64" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="56" y="88" font-size="13" fill="#6B7280">КИБЕРТУРНИР 2027</text>
+          <text x="56" y="114" font-size="13" fill="#6B7280">15 МАЯ В 16:00</text>
+          <text x="56" y="140" font-size="13" fill="#6B7280">АКТОВЫЙ ЗАЛ</text>
+          <text x="56" y="166" font-size="13" fill="#6B7280">ВХОД СВОБОДНЫЙ</text>
+          <text x="56" y="198" font-size="9" fill="#DC2626">Всё одного размера, нет групп и воздуха</text>
+
+          <!-- Правая: ХОРОШО -->
+          <rect x="336" y="20" width="280" height="210" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+          <rect x="350" y="32" width="66" height="20" rx="4" fill="#059669"/>
+          <text x="383" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">ХОРОШО</text>
+          <rect x="356" y="64" width="240" height="148" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <text x="374" y="96" font-size="18" font-weight="800" fill="#111827">КИБЕРТУРНИР</text>
+          <text x="374" y="114" font-size="11" font-weight="600" fill="#2563EB">15 мая · 16:00 · Актовый зал</text>
+          <rect x="374" y="142" width="118" height="28" rx="6" fill="#111827"/>
+          <text x="433" y="160" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">Вход свободный</text>
+          <text x="374" y="198" font-size="9" fill="#059669">Чёткая иерархия, близость и контраст</text>
+        </svg>
+      `,
+      itten_schemes: `
+        <svg viewBox="0 0 640 240" class="w-full h-auto rounded-xl border border-line bg-white">
+          <!-- 6 мини-схем -->
+          <!-- 1. Комплементарная -->
+          <g transform="translate(20, 20)">
+            <rect width="186" height="92" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="46" cy="46" r="28" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+            <line x1="46" y1="18" x2="46" y2="74" stroke="#111827" stroke-width="1.5"/>
+            <circle cx="46" cy="18" r="7" fill="#2563EB"/>
+            <circle cx="46" cy="74" r="7" fill="#F97316"/>
+            <text x="86" y="42" font-size="11" font-weight="700" fill="#111827">Комплементарная</text>
+            <text x="86" y="58" font-size="9" fill="#6B7280">Напротив друг друга</text>
+            <text x="86" y="71" font-size="9" fill="#6B7280">Максимум контраста</text>
+          </g>
+          <!-- 2. Аналоговая -->
+          <g transform="translate(226, 20)">
+            <rect width="186" height="92" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="46" cy="46" r="28" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+            <circle cx="32" cy="22" r="7" fill="#10B981"/>
+            <circle cx="46" cy="18" r="7" fill="#06B6D4"/>
+            <circle cx="60" cy="22" r="7" fill="#2563EB"/>
+            <text x="86" y="42" font-size="11" font-weight="700" fill="#111827">Аналоговая</text>
+            <text x="86" y="58" font-size="9" fill="#6B7280">3 соседних цвета</text>
+            <text x="86" y="71" font-size="9" fill="#6B7280">Мягкая гармония</text>
+          </g>
+          <!-- 3. Классическая триада -->
+          <g transform="translate(432, 20)">
+            <rect width="186" height="92" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="46" cy="46" r="28" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+            <polygon points="46,18 22,60 70,60" fill="none" stroke="#111827" stroke-width="1.2"/>
+            <circle cx="46" cy="18" r="7" fill="#EF4444"/>
+            <circle cx="22" cy="60" r="7" fill="#EAB308"/>
+            <circle cx="70" cy="60" r="7" fill="#2563EB"/>
+            <text x="86" y="42" font-size="11" font-weight="700" fill="#111827">Триада</text>
+            <text x="86" y="58" font-size="9" fill="#6B7280">Равный треугольник</text>
+            <text x="86" y="71" font-size="9" fill="#6B7280">Ярко и динамично</text>
+          </g>
+          <!-- 4. Контрастная триада -->
+          <g transform="translate(20, 128)">
+            <rect width="186" height="92" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="46" cy="46" r="28" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+            <polygon points="46,18 32,70 60,70" fill="none" stroke="#111827" stroke-width="1.2"/>
+            <circle cx="46" cy="18" r="7" fill="#8B5CF6"/>
+            <circle cx="32" cy="70" r="7" fill="#84CC16"/>
+            <circle cx="60" cy="70" r="7" fill="#F59E0B"/>
+            <text x="86" y="42" font-size="11" font-weight="700" fill="#111827">Контраст. триада</text>
+            <text x="86" y="58" font-size="9" fill="#6B7280">1 + 2 соседа напротив</text>
+            <text x="86" y="71" font-size="9" fill="#6B7280">Сочно, но мягче</text>
+          </g>
+          <!-- 5. Тетрада -->
+          <g transform="translate(226, 128)">
+            <rect width="186" height="92" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="46" cy="46" r="28" fill="none" stroke="#E5E7EB" stroke-width="6"/>
+            <rect x="26" y="26" width="40" height="40" fill="none" stroke="#111827" stroke-width="1.2"/>
+            <circle cx="26" cy="26" r="6" fill="#2563EB"/>
+            <circle cx="66" cy="26" r="6" fill="#10B981"/>
+            <circle cx="66" cy="66" r="6" fill="#F97316"/>
+            <circle cx="26" cy="66" r="6" fill="#EF4444"/>
+            <text x="86" y="42" font-size="11" font-weight="700" fill="#111827">Тетрада</text>
+            <text x="86" y="58" font-size="9" fill="#6B7280">Две пары цветов</text>
+            <text x="86" y="71" font-size="9" fill="#6B7280">Для сложных систем</text>
+          </g>
+          <!-- 6. Монохром -->
+          <g transform="translate(432, 128)">
+            <rect width="186" height="92" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="30" cy="46" r="12" fill="#1E3A8A"/>
+            <circle cx="48" cy="46" r="12" fill="#2563EB"/>
+            <circle cx="66" cy="46" r="12" fill="#93C5FD"/>
+            <text x="86" y="42" font-size="11" font-weight="700" fill="#111827">Монохромная</text>
+            <text x="86" y="58" font-size="9" fill="#6B7280">Оттенки 1 цвета</text>
+            <text x="86" y="71" font-size="9" fill="#6B7280">Стильно и безопасно</text>
+          </g>
+        </svg>
+      `,
+      rule_60_30_10: `
+        <svg viewBox="0 0 640 120" class="w-full h-auto rounded-xl border border-line bg-white">
+          <rect x="20" y="24" width="360" height="52" rx="8" fill="#F3F4F6" stroke="#E5E7EB"/>
+          <text x="200" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">60% — Спокойный фон</text>
+          <rect x="388" y="24" width="166" height="52" rx="8" fill="#1F2937"/>
+          <text x="471" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">30% — Блоки и текст</text>
+          <rect x="562" y="24" width="58" height="52" rx="8" fill="#2563EB"/>
+          <text x="591" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">10%</text>
+          <text x="20" y="98" font-size="11" fill="#6B7280">Никогда не дели цвета поровну — глазам нужна точка опоры (фон) и один яркий акцент.</text>
+        </svg>
+      `,
+      typography_hierarchy: `
+        <svg viewBox="0 0 640 220" class="w-full h-auto rounded-xl border border-line bg-white">
+          <rect x="24" y="24" width="360" height="172" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="44" y="64" font-size="24" font-weight="800" fill="#111827">Главный заголовок H1</text>
+          <text x="44" y="92" font-size="14" font-weight="600" fill="#2563EB">Подзаголовок H2 — уточняет смысл</text>
+          <text x="44" y="122" font-size="11" fill="#374151">Основной текст (Body, 14–16px). Хорошо читается,</text>
+          <text x="44" y="138" font-size="11" fill="#374151">имеет комфортный интерлиньяж 140–160%.</text>
+          <text x="44" y="172" font-size="9" font-weight="600" fill="#9CA3AF">ПОДПИСЬ / CAPTION · 11–12PX · ВТОРИЧНЫЙ ЦВЕТ</text>
+
+          <!-- Сноски справа -->
+          <line x1="384" y1="56" x2="414" y2="56" stroke="#2563EB" stroke-dasharray="3 3"/>
+          <text x="422" y="60" font-size="11" font-weight="600" fill="#111827">Контраст ×2–3 от текста</text>
+
+          <line x1="384" y1="88" x2="414" y2="88" stroke="#2563EB" stroke-dasharray="3 3"/>
+          <text x="422" y="92" font-size="11" font-weight="600" fill="#111827">Направляет взгляд</text>
+
+          <line x1="384" y1="128" x2="414" y2="128" stroke="#9CA3AF" stroke-dasharray="3 3"/>
+          <text x="422" y="132" font-size="11" fill="#6B7280">Не более 65 знаков в строке</text>
+
+          <line x1="384" y1="168" x2="414" y2="168" stroke="#9CA3AF" stroke-dasharray="3 3"/>
+          <text x="422" y="172" font-size="11" fill="#6B7280">Метаданные и даты</text>
+        </svg>
+      `,
+      boolean_bezier: `
+        <svg viewBox="0 0 640 220" class="w-full h-auto rounded-xl border border-line bg-white">
+          <!-- Левая часть: Булевы операции -->
+          <text x="24" y="34" font-size="12" font-weight="700" fill="#111827">Булевы операции (Boolean)</text>
+          <g transform="translate(24, 52)">
+            <rect width="74" height="74" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="30" cy="37" r="16" fill="#2563EB"/>
+            <rect x="30" y="21" width="28" height="32" fill="#2563EB"/>
+            <text x="37" y="92" text-anchor="middle" font-size="10" font-weight="600" fill="#374151">Union</text>
+          </g>
+          <g transform="translate(110, 52)">
+            <rect width="74" height="74" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="30" cy="37" r="16" fill="#2563EB"/>
+            <rect x="30" y="21" width="28" height="32" fill="#FAFAFA" stroke="#9CA3AF" stroke-dasharray="3 2"/>
+            <text x="37" y="92" text-anchor="middle" font-size="10" font-weight="600" fill="#374151">Subtract</text>
+          </g>
+          <g transform="translate(196, 52)">
+            <rect width="74" height="74" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <circle cx="30" cy="37" r="16" fill="none" stroke="#9CA3AF" stroke-dasharray="3 2"/>
+            <rect x="30" y="21" width="28" height="32" fill="none" stroke="#9CA3AF" stroke-dasharray="3 2"/>
+            <path d="M 30 21 A 16 16 0 0 1 30 53 Z" fill="#2563EB"/>
+            <text x="37" y="92" text-anchor="middle" font-size="10" font-weight="600" fill="#374151">Intersect</text>
+          </g>
+
+          <!-- Правая часть: Кривая Безье -->
+          <line x1="305" y1="24" x2="305" y2="196" stroke="#E5E7EB"/>
+          <text x="330" y="34" font-size="12" font-weight="700" fill="#111827">Кривая Безье (Pen Tool · P)</text>
+          <rect x="330" y="52" width="286" height="136" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <path d="M 365 150 C 395 65, 515 65, 575 145" fill="none" stroke="#111827" stroke-width="2.5"/>
+          <!-- Усики -->
+          <line x1="365" y1="150" x2="395" y2="65" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="395" cy="65" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+          <line x1="575" y1="145" x2="515" y2="65" stroke="#2563EB" stroke-width="1.2"/>
+          <circle cx="515" cy="65" r="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+          <!-- Опорные точки -->
+          <rect x="360" y="145" width="10" height="10" fill="#2563EB"/>
+          <rect x="570" y="140" width="10" height="10" fill="#2563EB"/>
+          <text x="473" y="176" text-anchor="middle" font-size="10" fill="#6B7280">Опорные точки + направляющие «усики»</text>
+        </svg>
+      `,
+      web_grid_12: `
+        <svg viewBox="0 0 640 200" class="w-full h-auto rounded-xl border border-line bg-white">
+          <rect x="20" y="20" width="600" height="160" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <!-- 12 колонок -->
+          <g fill="#2563EB" fill-opacity="0.12">
+            <rect x="50" y="20" width="36" height="160"/><rect x="96" y="20" width="36" height="160"/>
+            <rect x="142" y="20" width="36" height="160"/><rect x="188" y="20" width="36" height="160"/>
+            <rect x="234" y="20" width="36" height="160"/><rect x="280" y="20" width="36" height="160"/>
+            <rect x="326" y="20" width="36" height="160"/><rect x="372" y="20" width="36" height="160"/>
+            <rect x="418" y="20" width="36" height="160"/><rect x="464" y="20" width="36" height="160"/>
+            <rect x="510" y="20" width="36" height="160"/><rect x="556" y="20" width="36" height="160"/>
+          </g>
+          <!-- Карточки по 4 колонки -->
+          <rect x="50" y="54" width="174" height="84" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="137" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">4 колонки</text>
+          <rect x="234" y="54" width="174" height="84" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="321" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">4 колонки</text>
+          <rect x="418" y="54" width="174" height="84" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="505" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">4 колонки</text>
+          <text x="35" y="168" font-size="9" fill="#6B7280">Margin</text>
+          <text x="229" y="168" text-anchor="middle" font-size="9" fill="#2563EB">Gutter (20px)</text>
+        </svg>
+      `,
+      landing_anatomy: `
+        <svg viewBox="0 0 640 160" class="w-full h-auto rounded-xl border border-line bg-white">
+          <g transform="translate(16, 26)">
+            <rect width="108" height="106" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+            <text x="12" y="24" font-size="10" font-weight="700" fill="#2563EB">01</text>
+            <text x="12" y="46" font-size="11" font-weight="700" fill="#111827">Первый экран</text>
+            <text x="12" y="64" font-size="9" fill="#4B5563">Кто мы, польза</text>
+            <text x="12" y="78" font-size="9" fill="#4B5563">и главная кнопка</text>
+          </g>
+          <path d="M 128 79 L 138 79" stroke="#9CA3AF" stroke-width="1.5"/>
+          <g transform="translate(141, 26)">
+            <rect width="108" height="106" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <text x="12" y="24" font-size="10" font-weight="700" fill="#6B7280">02</text>
+            <text x="12" y="46" font-size="11" font-weight="700" fill="#111827">О продукте</text>
+            <text x="12" y="64" font-size="9" fill="#4B5563">3–4 карточки</text>
+            <text x="12" y="78" font-size="9" fill="#4B5563">с фишками</text>
+          </g>
+          <path d="M 253 79 L 263 79" stroke="#9CA3AF" stroke-width="1.5"/>
+          <g transform="translate(266, 26)">
+            <rect width="108" height="106" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <text x="12" y="24" font-size="10" font-weight="700" fill="#6B7280">03</text>
+            <text x="12" y="46" font-size="11" font-weight="700" fill="#111827">Решение</text>
+            <text x="12" y="64" font-size="9" fill="#4B5563">Как это работает</text>
+            <text x="12" y="78" font-size="9" fill="#4B5563">шаг за шагом</text>
+          </g>
+          <path d="M 378 79 L 388 79" stroke="#9CA3AF" stroke-width="1.5"/>
+          <g transform="translate(391, 26)">
+            <rect width="108" height="106" rx="8" fill="#FAFAFA" stroke="#E5E7EB"/>
+            <text x="12" y="24" font-size="10" font-weight="700" fill="#6B7280">04</text>
+            <text x="12" y="46" font-size="11" font-weight="700" fill="#111827">Доверие</text>
+            <text x="12" y="64" font-size="9" fill="#4B5563">Отзывы, цифры,</text>
+            <text x="12" y="78" font-size="9" fill="#4B5563">факты и кейсы</text>
+          </g>
+          <path d="M 503 79 L 513 79" stroke="#9CA3AF" stroke-width="1.5"/>
+          <g transform="translate(516, 26)">
+            <rect width="108" height="106" rx="8" fill="#ECFDF5" stroke="#10B981"/>
+            <text x="12" y="24" font-size="10" font-weight="700" fill="#059669">05</text>
+            <text x="12" y="46" font-size="11" font-weight="700" fill="#111827">Заявка (CTA)</text>
+            <text x="12" y="64" font-size="9" fill="#4B5563">Форма записи</text>
+            <text x="12" y="78" font-size="9" fill="#4B5563">и контакты</text>
+          </g>
+        </svg>
+      `,
+      bento_ui: `
+        <svg viewBox="0 0 640 210" class="w-full h-auto rounded-xl border border-line bg-white">
+          <rect x="20" y="20" width="230" height="170" rx="14" fill="#111827"/>
+          <text x="40" y="56" font-size="16" font-weight="700" fill="#FFFFFF">Bento UI</text>
+          <text x="40" y="78" font-size="10" fill="#9CA3AF">Крупная главная карточка</text>
+          <rect x="40" y="138" width="90" height="28" rx="6" fill="#2563EB"/>
+          <text x="85" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">Смотреть</text>
+
+          <rect x="262" y="20" width="170" height="80" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+          <text x="280" y="52" font-size="20" font-weight="800" fill="#2563EB">68 ч</text>
+          <text x="280" y="72" font-size="10" fill="#3B82F6">Практики и теории</text>
+
+          <rect x="444" y="20" width="176" height="80" rx="14" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="462" y="52" font-size="13" font-weight="700" fill="#111827">Чистая сетка</text>
+          <text x="462" y="72" font-size="10" fill="#6B7280">Одинаковые отступы</text>
+
+          <rect x="262" y="112" width="358" height="78" rx="14" fill="#FAFAFA" stroke="#E5E7EB"/>
+          <text x="280" y="144" font-size="13" font-weight="700" fill="#111827">Широкая карточка-акцент</text>
+          <text x="280" y="164" font-size="10" fill="#6B7280">Каждая ячейка отвечает ровно за одну мысль или метрику.</text>
+        </svg>
+      `,
+    };
+
+    // Все 34 занятия (полная теория + практика + квиз + чек-лист + критерии)
+    const LESSONS = [
+      // ==================== МОДУЛЬ 1 (1–5) ====================
+      {
+        id: 1, moduleId: 1, title: 'Интерфейс Figma и примитивы', duration: '2 ч',
+        goal: 'Освоить рабочую область Figma, горячие клавиши и собрать первую композицию из геометрических фигур.',
+        diagram: 'figma_basics',
+        theory: [
+          { heading: 'Почему именно Figma', text: 'Figma работает прямо в браузере, ничего не весит и сохраняет всё в облаке. В ней сегодня рисуют и постеры, и логотипы, и настоящие сайты.' },
+          { heading: 'Главные инструменты старта', text: 'Фрейм (клавиша F) — это твой лист бумаги или экран телефона. Прямоугольник (R), Круг (O) и Текст (T) — базовые кирпичики любого макета.' },
+          { heading: 'Горячие клавиши экономят часы', text: 'Удерживай Shift, чтобы рисовать ровный квадрат или круг. Удерживай Alt (Option на Mac) и тяни фигуру, чтобы мгновенно её скопировать.' }
+        ],
+        lifehack: 'Всегда называй свои фреймы и важные слои понятно (например, «Обложка» вместо Frame 14) — привычка профи с первого дня.',
+        practice: {
+          title: 'Постер-визитка «Кто я в 3 фигурах»',
+          frameSize: '1080 × 1350 px',
+          tools: 'Frame (F), Rectangle (R), Ellipse (O), Text (T)',
+          time: '50 мин',
+          quiz: [
+            { q: 'Какая клавиша в Figma создаёт новый фрейм (лист)?', options: ['F', 'R', 'T'], correct: 0, exp: 'F — Frame. Это основа любого макета.' },
+            { q: 'Что нужно зажать, чтобы нарисовать идеально ровный круг?', options: ['Ctrl', 'Shift', 'Пробел'], correct: 1, exp: 'Shift фиксирует пропорции 1:1.' }
+          ],
+          steps: [
+            'Создай фрейм 1080×1350 px и покрась фон в спокойный светлый или тёмный цвет.',
+            'Собери абстрактную иллюстрацию своего хобби только из кругов, квадратов и линий.',
+            'Добавь своё имя крупным шрифтом и 3 коротких факта о себе.',
+            'Проверь, чтобы фигуры не вылезали случайно за края фрейма.'
+          ],
+          rubric: [
+            ['Владение инструментами', 'Использованы фрейм, примитивы и текст', 3],
+            ['Композиция', 'Фигуры образуют цельный образ, а не хаос', 3],
+            ['Аккуратность', 'Ровные отступы от краёв фрейма', 2],
+            ['Порядок в слоях', 'Фрейм подписан, нет лишнего мусора', 2]
+          ]
+        }
+      },
+      {
+        id: 2, moduleId: 1, title: 'Баланс, воздух и диаграмма Гутенберга', duration: '2 ч',
+        goal: 'Понять, как движется взгляд человека по макету и почему пустое пространство делает дизайн дорогим.',
+        diagram: 'gutenberg',
+        theory: [
+          { heading: 'Воздух — не пустое место', text: 'Новички боятся пустоты и пытаются забить каждый сантиметр картинками. Но именно «воздух» (отступы) помогает мозгу отдыхать и сразу видеть главное.' },
+          { heading: 'Как работает диаграмма Гутенберга', text: 'Взгляд человека в европейской культуре движется по диагонали: из верхнего левого угла (1) в нижний правый (4). Поэтому заголовок и логотип ставят сверху слева, а кнопку или дату — снизу справа.' },
+          { heading: 'Симметрия и асимметрия', text: 'Симметрия даёт ощущение спокойствия и классики, а асимметрия — драйва и современности. Главное, чтобы левая и правая части уравновешивали друг друга по визуальному весу.' }
+        ],
+        lifehack: 'Если макет кажется «тесным» — не уменьшай шрифт до микроскопического, а убери лишние рамки и увеличь поля по краям минимум до 60–80 px.',
+        practice: {
+          title: 'Редизайн школьной афиши по Гутенбергу',
+          frameSize: '1080 × 1350 px',
+          tools: 'Frame, Text, Shapes, Align',
+          time: '55 мин',
+          quiz: [
+            { q: 'Куда взгляд зрителя попадает в самую первую секунду?', options: ['В центр', 'В верхний левый угол', 'В нижний левый угол'], correct: 1, exp: 'Это первичная зрительная область по диаграмме Гутенберга.' },
+            { q: 'Зачем в макете нужен «воздух»?', options: ['Чтобы экономить краску', 'Чтобы выделить главное и облегчить чтение', 'Просто для красоты'], correct: 1, exp: 'Воздух структурирует информацию и снижает усталость глаз.' }
+          ],
+          steps: [
+            'Придумай событие (например, школьный киновечер или турнир по шахматам).',
+            'Поставь название события в верхнюю левую зону (1).',
+            'В нижнюю правую зону (4) вынеси дату, время и кнопку/призыв «Приходи».',
+            'Оставь минимум 35% площади постера свободным воздухом.'
+          ],
+          rubric: [
+            ['Диаграмма Гутенберга', 'Заголовок в зоне 1, действие/дата в зоне 4', 4],
+            ['Воздух и поля', 'Есть чёткие внутренние отступы от краёв', 3],
+            ['Баланс', 'Макет не заваливается на один бок', 3]
+          ]
+        }
+      },
+      {
+        id: 3, moduleId: 1, title: 'Иерархия и контраст', duration: '2 ч',
+        goal: 'Научиться управлять вниманием с помощью размера, толщины и контраста элементов.',
+        diagram: 'proximity_contrast',
+        theory: [
+          { heading: 'Правило трёх уровней', text: 'На любом макете зритель должен считывать информацию по очереди: сначала главное (1-й уровень), потом уточнение (2-й уровень), и только потом детали (3-й уровень).' },
+          { heading: 'Инструменты контраста', text: 'Контраст создаётся не только цветом, но и размером (крупный заголовок vs мелкая подпись), весом (жирный vs тонкий) и формой (острый квадрат vs мягкий круг).' }
+        ],
+        lifehack: 'Отойди от монитора на 2 метра (или прищурься): если ты всё ещё сразу видишь главный заголовок — иерархия работает.',
+        practice: {
+          title: 'Афиша кибертурнира: До и После',
+          frameSize: '1080 × 1080 px',
+          tools: 'Text, Color, Shapes',
+          time: '50 мин',
+          quiz: [
+            { q: 'Что произойдёт, если выделить жирным и крупным вообще весь текст?', options: ['Станет суперпонятно', 'Иерархия сломается — не будет выделено ничего', 'Макет станет меньше'], correct: 1, exp: 'Когда всё главное — главным не является ничего.' },
+            { q: 'Как быстро проверить иерархию макета?', options: ['Прищуриться или уменьшить масштаб до 25%', 'Поменять шрифт на Comic Sans', 'Удалить фон'], correct: 0, exp: 'При отдалении видны только главные акценты.' }
+          ],
+          steps: [
+            'Выпиши на холст 4 блока текста: название турнира, игру, дату/место и «Вход свободный».',
+            'Сделай заголовок минимум в 2.5 раза крупнее основного текста.',
+            'Выдели дату акцентным цветом или плашкой.',
+            'Сделай второстепенную информацию спокойным серым цветом.'
+          ],
+          rubric: [
+            ['3 уровня иерархии', 'Чётко читается 1-й, 2-й и 3-й уровень', 4],
+            ['Контраст', 'Высокая читаемость всех элементов', 3],
+            ['Аккуратность', 'Чистая вёрстка без лишних эффектов', 3]
+          ]
+        }
+      },
+      {
+        id: 4, moduleId: 1, title: 'Правило близости и выравнивание', duration: '2 ч',
+        goal: 'Освоить принцип группировки связанных элементов и силовые линии выравнивания.',
+        diagram: 'proximity_contrast',
+        theory: [
+          { heading: 'Что рядом — то связано', text: 'Наш мозг автоматически объединяет в одну группу объекты, которые стоят близко друг к другу. Отступ внутри группы всегда должен быть меньше, чем отступ между разными группами.' },
+          { heading: 'Силовые линии', text: 'Не бросай текст «примерно по центру». Выравнивай элементы по одной невидимой вертикальной линии (чаще всего по левому краю) — макет сразу станет собранным.' }
+        ],
+        lifehack: 'У заголовка всегда делай отступ сверху больше, чем снизу: так он «приклеится» к своему абзацу, а не повиснет в воздухе.',
+        practice: {
+          title: 'Карточка товара / гаджета для маркетплейса',
+          frameSize: '1080 × 1350 px',
+          tools: 'Align tools, Guides, Shapes, Text',
+          time: '55 мин',
+          quiz: [
+            { q: 'Каким должен быть отступ между связанными элементами внутри одной группы?', options: ['Больше, чем между группами', 'Меньше, чем между разными группами', 'Всегда ровно 50 px'], correct: 1, exp: 'Меньшее расстояние визуально склеивает элементы в единый блок.' },
+            { q: 'Какое выравнивание текста легче всего читать в карточках?', options: ['По левому краю', 'По правому краю', 'По ширине с дырками'], correct: 0, exp: 'Левый край даёт ровную точку старта для каждой новой строки.' }
+          ],
+          steps: [
+            'Выбери любой гаджет (наушники, геймпад, умные часы).',
+            'Сгруппируй вверху бренд и название модели, внизу — цену и 3 главные характеристики.',
+            'Выровняй все текстовые блоки по одной левой направляющей.',
+            'Проверь, чтобы между группами было в 2 раза больше места, чем внутри них.'
+          ],
+          rubric: [
+            ['Правило близости', 'Логичные группы с правильными отступами', 4],
+            ['Выравнивание', 'Есть чёткая силовая линия', 4],
+            ['Читаемость', 'Цена и название считываются мгновенно', 2]
+          ]
+        }
+      },
+      {
+        id: 5, moduleId: 1, title: 'Модульные сетки для постеров и карточек', duration: '2 ч',
+        goal: 'Научиться настраивать Layout Grid в Figma и делать серии карточек в едином стиле.',
+        diagram: 'web_grid_12',
+        theory: [
+          { heading: 'Зачем нужна сетка', text: 'Сетка — это невидимый скелет макета. Она избавляет от гадания «куда поставить картинку» и помогает делать серии из 5–10 карточек так, будто их рисовал один бренд.' },
+          { heading: 'Настройка в Figma', text: 'Выбери фрейм → в правой панели нажми + рядом с Layout Grid → выбери Columns (4 или 6 колонок для постера), задай Margin (поля) и Gutter (промежутки).' }
+        ],
+        lifehack: 'Нажми Ctrl + G (Shift + G), чтобы быстро прятать и показывать сетку во время работы.',
+        practice: {
+          title: 'Серия из 3 карточек для соцсетей по единой сетке',
+          frameSize: '3 × (1080 × 1080 px)',
+          tools: 'Layout Grid, Duplicate, Text',
+          time: '60 мин',
+          quiz: [
+            { q: 'Как называются пустые промежутки между колонками сетки?', options: ['Margin', 'Gutter', 'Padding'], correct: 1, exp: 'Gutter — межколонник, а Margin — внешние поля по бокам.' },
+            { q: 'Зачем использовать одну сетку на серии из 3 карточек?', options: ['Чтобы элементы не прыгали при перелистывании', 'Так требует Figma', 'Чтобы уменьшить вес файла'], correct: 0, exp: 'Единая сетка создаёт ощущение цельного стиля и порядка.' }
+          ],
+          steps: [
+            'Создай 3 фрейма 1080×1080 px рядом друг с другом.',
+            'Настрой на каждом одинаковую сетку: 4 колонки, Margin 60 px, Gutter 24 px.',
+            'Оформи мини-карусель на тему «3 факта о дизайне» или «Топ-3 моих игры».',
+            'Выставь все заголовки, номера слайдов и тексты строго по линиям колонок.'
+          ],
+          rubric: [
+            ['Настройка сетки', 'На всех 3 фреймах стоит единая сетка', 3],
+            ['Соблюдение линий', 'Элементы привязаны к колонкам', 4],
+            ['Единство серии', 'Карточки выглядят как одна карусель', 3]
+          ]
+        }
+      },
+
+      // ==================== МОДУЛЬ 2 (6–11) ====================
+      {
+        id: 6, moduleId: 2, title: 'Круг Иттена, 6 схем и правило 60–30–10', duration: '2 ч',
+        goal: 'Научиться осознанно подбирать цветовую палитру под настроение и проверять читаемость текста.',
+        diagram: 'itten_schemes',
+        widget: 'itten_interactive',
+        theory: [
+          { heading: 'Почему «просто красиво» не работает', text: 'Когда начинающий дизайнер красит постер «на глаз», часто получается либо вырвиглазная радуга, либо тусклая каша. Цветовой круг Иттена — это шпаргалка из 12 оттенков, которая сразу показывает, какие цвета дружат.' },
+          { heading: '6 проверенных схем', text: 'Комплементарная даёт максимум контраста, аналоговая — спокойствие, триада — драйв, монохром — стиль без риска. Выбирай схему под характер задачи, а не случайно.' },
+          { heading: 'Правило 60–30–10', text: 'Не дели цвета поровну! Отдай 60% макета спокойному фону, 30% — второстепенным блокам и текстам, и только 10% — самому яркому акценту (кнопке, дате, главному слову).' }
+        ],
+        lifehack: 'Всегда сначала собирай макет в чёрно-белом варианте (чтобы проверить композицию), и только потом добавляй цвет по правилу 60–30–10.',
+        practice: {
+          title: 'Один макет — три мира (SOUNDWAVE 2027)',
+          frameSize: '3 × (1080 × 1350 px)',
+          tools: 'Fill, Eyedropper (I), Color Styles',
+          time: '60 мин',
+          quiz: [
+            { q: 'Какую схему лучше взять для дерзкого киберспортивного постера с максимумом контраста?', options: ['Монохромную', 'Комплементарную', 'Аналоговую'], correct: 1, exp: 'Противоположные цвета на круге Иттена дают самый высокий заряд энергии.' },
+            { q: 'Сколько процентов площади в правиле 60–30–10 отводится под самый яркий акцент?', options: ['60%', '30%', '10%'], correct: 2, exp: '10% достаточно, чтобы кнопка или дата мгновенно притягивали взгляд.' },
+            { q: 'Что не так с жёлтым текстом на белом фоне?', options: ['Слишком мало контраста по яркости', 'Это нарушает сетку', 'Ничего, всё ок'], correct: 0, exp: 'Светлый текст на светлом фоне невозможно прочитать.' }
+          ],
+          steps: [
+            'Собери базовый ч/б постер музыкального фестиваля SOUNDWAVE 2027 (название, дата, город, кнопка «Билеты»).',
+            'Продублируй фрейм дважды, чтобы получилось 3 одинаковых макета рядом.',
+            'Вариант А раскрась в монохромной схеме (инди-фестиваль), соблюдая 60–30–10.',
+            'Вариант Б — в комплементарной (электронный рейв), Вариант В — в аналоговой (летний акустический фест).',
+            'Проверь, что каждый текст читается за секунду.'
+          ],
+          rubric: [
+            ['Соблюдение схем Иттена', 'Цвета соответствуют 3 заданным схемам', 3],
+            ['Правило 60–30–10', 'Есть спокойный фон и чёткий 10% акцент', 3],
+            ['Читаемость текста', 'Текст отлично контрастирует с фоном', 2],
+            ['Аккуратность', 'Ровные отступы, единая композиция', 2]
+          ]
+        }
+      },
+      {
+        id: 7, moduleId: 2, title: 'Контрастность и психология цвета', duration: '2 ч',
+        goal: 'Разобраться, как цвет влияет на эмоции и как проверять доступность текста по стандарту WCAG.',
+        diagram: 'rule_60_30_10',
+        theory: [
+          { heading: 'Язык эмоций', text: 'Синий вызывает доверие (технологии, школы, банки), зелёный — про природу и рост, красный и оранжевый — энергия, спорт и срочность, фиолетовый — креатив и гейминг.' },
+          { heading: 'Контрастность важнее вкуса', text: 'Даже самая модная палитра провалится, если текст сливается с фоном. Старайся не использовать чистый чёрный #000000 на чистом белом #FFFFFF — чуть более мягкий #111827 выглядит благороднее.' }
+        ],
+        lifehack: 'Переведи макет в ч/б: если текст пропал и слился с фоном — значит, у цветов одинаковая яркость, и контраста не хватает.',
+        practice: {
+          title: '3 палитры под разные характеры брендов',
+          frameSize: '1440 × 900 px',
+          tools: 'Fill, Text, Contrast check',
+          time: '50 мин',
+          quiz: [
+            { q: 'Какой цвет чаще всего ассоциируется с экологией и здоровьем?', options: ['Зелёный', 'Неоново-розовый', 'Бордовый'], correct: 0, exp: 'Зелёный напрямую связан с природой и свежестью.' },
+            { q: 'Почему #111827 часто лучше чистого #000000 для текста?', options: ['Он меньше весит', 'Он мягче для глаз на светлом экране', 'Чистый чёрный запрещён'], correct: 1, exp: 'Чуть смягчённый тёмный снижает усталость глаз при чтении.' }
+          ],
+          steps: [
+            'Создай на фрейме 3 карточки-палитры: «Эко-кофейня», «Киберспорт-клуб», «Онлайн-школа космоса».',
+            'Подбери для каждой 3 цвета (фон 60%, основной 30%, акцент 10%) и подпиши их HEX-коды.',
+            'Напиши внутри каждой карточки пример заголовка и кнопки, проверив читаемость.'
+          ],
+          rubric: [
+            ['Попадание в настроение', 'Цвета отражают характер каждого бренда', 4],
+            ['Контрастность', 'Весь текст легко читается', 3],
+            ['Оформление', 'Указаны HEX-коды, аккуратные карточки', 3]
+          ]
+        }
+      },
+      {
+        id: 8, moduleId: 2, title: 'Анатомия шрифта и шрифтовые пары', duration: '2 ч',
+        goal: 'Научиться отличать гротески от антиквы и собирать гармоничные шрифтовые пары.',
+        diagram: 'typography_hierarchy',
+        theory: [
+          { heading: 'Два главных семейства', text: 'Гротески (Sans-Serif, например Inter, Montserrat) — без засечек, современные, идеальны для сайтов и интерфейсов. Антиква (Serif, например Playfair Display) — с засечками, классические и журнальные.' },
+          { heading: 'Как подбирать пару', text: 'Золотое правило: не больше 2 шрифтов на проект. Бери один выразительный шрифт для заголовков и один максимально простой, спокойный гротеск для обычного текста.' }
+        ],
+        lifehack: 'Сомневаешься в паре? Используй один шрифт с богатым набором начертаний (например, Inter Bold для заголовка и Inter Regular для текста) — это всегда выглядит чисто.',
+        practice: {
+          title: 'Обложка музыкального альбома только шрифтом',
+          frameSize: '1080 × 1080 px',
+          tools: 'Text (T), Letter spacing, Line height',
+          time: '55 мин',
+          quiz: [
+            { q: 'Сколько шрифтов рекомендуется использовать в одном проекте новичку?', options: ['1–2 шрифта', '5–6 разных шрифтов', 'На каждый абзац новый'], correct: 0, exp: '1–2 шрифта сохраняют порядок и стиль.' },
+            { q: 'Какое семейство шрифтов лучше подходит для мелкого текста на сайтах?', options: ['Декоративные рукописные', 'Гротески (без засечек)', 'Готические'], correct: 1, exp: 'Гротески чётко отображаются на экранах любого размера.' }
+          ],
+          steps: [
+            'Придумай название музыкального исполнителя и альбома.',
+            'Собери обложку 1080×1080 px вообще без фотографий — только типографика и цвет фона.',
+            'Используй контрастную пару шрифтов (или контраст размеров и начертаний).',
+            'Добавь мелкий треклист или подпись «2027 EDITION» для детализации.'
+          ],
+          rubric: [
+            ['Выбор шрифтов', 'Шрифты подходят жанру музыки и дружат между собой', 4],
+            ['Типографическая композиция', 'Текст работает как графика', 4],
+            ['Аккуратность', 'Чистые отступы и выравнивание', 2]
+          ]
+        }
+      },
+      {
+        id: 9, moduleId: 2, title: 'Вёрстка текста, интерлиньяж и акценты', duration: '2 ч',
+        goal: 'Научиться верстать длинные тексты так, чтобы их хотелось читать до конца.',
+        diagram: 'typography_hierarchy',
+        theory: [
+          { heading: 'Интерлиньяж (Line Height)', text: 'Это расстояние между строками. Для обычного текста ставь 140–160% (если шрифт 16px, то строка 24px). Для крупных заголовков — наоборот, плотнее: 100–115%, чтобы строки не разваливались.' },
+          { heading: 'Длина строки', text: 'Слишком длинную строку тяжело читать — глаз теряет начало следующей. Оптимум — 45–65 символов в строке.' }
+        ],
+        lifehack: 'Никогда не растягивай текст мышкой за край, искажая пропорции букв! Меняй только размер шрифта (Font Size).',
+        practice: {
+          title: 'Журнальный разворот / статья о любимой игре или фильме',
+          frameSize: '1440 × 900 px',
+          tools: 'Text, Line Height, Layout Grid',
+          time: '55 мин',
+          quiz: [
+            { q: 'Какой интерлиньяж (Line Height) оптимален для обычного абзаца текста?', options: ['80%', '140–160%', '300%'], correct: 1, exp: 'Такой воздух между строками делает чтение лёгким.' },
+            { q: 'Какой интерлиньяж лучше для крупного заголовка в 2 строки?', options: ['100–115%', '200%', '250%'], correct: 0, exp: 'Крупный заголовок должен держаться единым плотным пятном.' }
+          ],
+          steps: [
+            'Настрой 2-колоночную сетку на фрейме 1440×900 px.',
+            'Сверстай заголовок, лид-абзац (вводный текст), 2 абзаца статьи и одну выделенную цитату.',
+            'Настрой правильный Line Height отдельно для заголовка и для основного текста.',
+            'Выдели ключевые мысли с помощью цвета или полужирного начертания.'
+          ],
+          rubric: [
+            ['Интерлиньяж', 'Корректные настройки для H1 и Body', 4],
+            ['Читаемость', 'Удобная длина строки, есть абзацы и цитата', 4],
+            ['Вёрстка', 'Ровное выравнивание по сетке', 2]
+          ]
+        }
+      },
+      {
+        id: 10, moduleId: 2, title: 'Работа с фото, обтравка и маски', duration: '2 ч',
+        goal: 'Освоить маски в Figma, кадрирование фото и размещение текста поверх изображений.',
+        diagram: 'proximity_contrast',
+        theory: [
+          { heading: 'Маски (Use as Mask)', text: 'Маска позволяет вписать фотографию в любую форму — круг, скруглённый прямоугольник или даже букву. В Figma фигура-маска всегда должна лежать ПОД фотографией в панели слоёв.' },
+          { heading: 'Текст поверх фото', text: 'Если положить белый текст прямо на пёструю фотографию, он исчезнет. Решение: добавь под текст лёгкий тёмный градиент (Linear Gradient от чёрного 70% к прозрачному 0%).' }
+        ],
+        lifehack: 'Чтобы быстро поменять кадр внутри маски, сделай двойной клик по фото и выбери режим Crop.',
+        practice: {
+          title: 'Обложка-превью для YouTube / видеоролика',
+          frameSize: '1280 × 720 px',
+          tools: 'Mask (Ctrl+Alt+M), Linear Gradient, Text',
+          time: '50 мин',
+          quiz: [
+            { q: 'Где в панели слоёв должна находиться фигура-маска относительно фото?', options: ['Над фотографией', 'Под фотографией', 'Не имеет значения'], correct: 1, exp: 'В Figma нижний слой обрезает всё, что лежит над ним.' },
+            { q: 'Как сделать белый текст читаемым поверх яркого фото?', options: ['Подложить тёмный градиент-подложку', 'Сделать текст серым', 'Уменьшить шрифт'], correct: 0, exp: 'Градиент мягко затемняет фон и сохраняет видимость фото.' }
+          ],
+          steps: [
+            'Создай фрейм 1280×720 px.',
+            'Помести фото или стильную графику внутрь фрейма и добавь аккуратную затемняющую подложку.',
+            'Добавь крупный цепляющий заголовок (3–4 слова максимум, чтобы читался с телефона).',
+            'Сделай круглый аватар автора через маску и добавь бейдж с темой ролика.'
+          ],
+          rubric: [
+            ['Работа с маской', 'Фото аккуратно вписано в форму', 3],
+            ['Читаемость на фото', 'Градиент или подложка делают текст чётким', 4],
+            ['Кликабельность', 'Крупный заголовок, понятный сюжет', 3]
+          ]
+        }
+      },
+      {
+        id: 11, moduleId: 2, title: 'Мини-инфографика и визуализация фактов', duration: '2 ч',
+        goal: 'Научиться превращать скучные цифры и списки в понятные визуальные карточки.',
+        diagram: 'bento_ui',
+        theory: [
+          { heading: 'Что такое инфографика', text: 'Это способ объяснить сложную информацию за 5 секунд с помощью цифр, иконок и простых графиков. Вместо длинного абзаца — крупная цифра и 3 слова пояснения.' },
+          { heading: 'Правило одной мысли', text: 'Одна карточка или столбик графика = один факт. Не смешивай 10 тем в одной схеме.' }
+        ],
+        lifehack: 'Выделяй самую главную цифру размером (в 3–4 раза больше подписи) и акцентным цветом.',
+        practice: {
+          title: 'Постер-инфографика «Мой день / Моя любимая тема в цифрах»',
+          frameSize: '1080 × 1350 px',
+          tools: 'Shapes, Text, Grid, Color',
+          time: '60 мин',
+          quiz: [
+            { q: 'В чём главная цель инфографики?', options: ['Показать сложный текст быстро и наглядно', 'Заполнить экран картинками', 'Скрыть цифры'], correct: 0, exp: 'Инфографика экономит время читателя.' },
+            { q: 'Как выделить главную цифру на карточке?', options: ['Сделать её крупной и контрастной', 'Написать словами в конце абзаца', 'Сделать полупрозрачной'], correct: 0, exp: 'Крупная цифра сразу работает как якорь для взгляда.' }
+          ],
+          steps: [
+            'Выбери тему: «Как я провожу 24 часа», «Факты о космосе» или «Статистика моей игры».',
+            'Разбей постер на 4–5 аккуратных блоков по сетке.',
+            'В каждом блоке сделай крупную цифру, короткую подпись и простую полоску-прогресс или диаграмму.',
+            'Используй единую цветовую палитру из 2–3 цветов.'
+          ],
+          rubric: [
+            ['Наглядность', 'Факты считываются за 5 секунд', 4],
+            ['Единый стиль', 'Общая сетка и палитра по правилу 60–30–10', 3],
+            ['Аккуратность', 'Ровные отступы и выравнивание', 3]
+          ]
+        }
+      },
+
+      // ==================== МОДУЛЬ 3 (12–18) ====================
+      {
+        id: 12, moduleId: 3, title: 'Векторное перо (Pen Tool) и кривые Безье', duration: '2 ч',
+        goal: 'Понять отличие вектора от растра и научиться рисовать плавные кривые пером.',
+        diagram: 'boolean_bezier',
+        theory: [
+          { heading: 'Вектор против растра', text: 'Растровое фото состоит из пикселей и при увеличении размывается. Вектор строится по математическим формулам — его можно растянуть хоть на билборд, и он останется идеально чётким.' },
+          { heading: 'Как работает перо (P)', text: 'Обычный клик ставит острый угол. Клик с потягиванием вытягивает «усики» (кривые Безье), которые задают плавный изгиб линии. Чем меньше точек на кривой — тем она красивее.' }
+        ],
+        lifehack: 'Ставь опорные точки только в самых крайних местах изгиба (сверху, снизу, слева, справа) — не лепи 20 точек подряд.',
+        practice: {
+          title: 'Векторный стикер-персонаж или маскот',
+          frameSize: '1080 × 1080 px',
+          tools: 'Pen Tool (P), Bend Tool, Stroke, Fill',
+          time: '60 мин',
+          quiz: [
+            { q: 'Главное преимущество векторной графики?', options: ['Масштабируется без потери качества', 'Весит больше фото', 'Работает только в ч/б'], correct: 0, exp: 'Вектор перерисовывается чётко в любом размере.' },
+            { q: 'Как получить плавную дугу инструментом Pen Tool?', options: ['Кликнуть и потянуть мышь, вытянув усики', 'Быстро кликать 10 раз', 'Нажать Delete'], correct: 0, exp: 'Направляющие усики управляют радиусом и углом изгиба.' }
+          ],
+          steps: [
+            'Нарисуй пером (P) простой силуэт стикера: кот, пришелец, кроссовок, молния или джойстик.',
+            'Сгладь углы с помощью усиков Безье, оставляя минимум опорных точек.',
+            'Залей фигуру цветом и добавь толстую белую обводку (Stroke), чтобы получился эффект наклейки.',
+            'Добавь мелкие детали (глаза, блики).'
+          ],
+          rubric: [
+            ['Чистота кривых', 'Плавные линии без лишних угловатых точек', 4],
+            ['Цельность образа', 'Стикер узнаваем и аккуратен', 4],
+            ['Подача', 'Есть обводка-наклейка и фон', 2]
+          ]
+        }
+      },
+      {
+        id: 13, moduleId: 3, title: 'Булевы операции и создание набора из 6 иконок', duration: '2 ч',
+        goal: 'Освоить сложение и вычитание фигур (Boolean) и нарисовать консистентный сет иконок.',
+        diagram: 'boolean_bezier',
+        theory: [
+          { heading: 'Конструктор из простых форм', text: 'Большинство иконок не рисуют с нуля пером — их собирают из кругов и прямоугольников с помощью 4 булевых операций: Union (объединить), Subtract (вычесть), Intersect (пересечение), Exclude (исключить).' },
+          { heading: 'Правило одного набора', text: 'Чтобы иконки выглядели как одна семья, у всех должна быть одинаковая сетка (например, 24×24 px), одинаковая толщина обводки (2 px) и одинаковый радиус скругления углов.' }
+        ],
+        lifehack: 'Рисуй иконки в одном размере (например, в квадратах 64×64 px) и проверяй, чтобы они имели одинаковый визуальный вес.',
+        practice: {
+          title: 'Набор из 6 иконок в едином стиле',
+          frameSize: '1200 × 600 px',
+          tools: 'Boolean Groups, Stroke, Corner Radius',
+          time: '60 мин',
+          quiz: [
+            { q: 'Какая операция вырезает верхнюю фигуру из нижней?', options: ['Union', 'Subtract', 'Intersect'], correct: 1, exp: 'Subtract вычитает верхний слой из нижнего.' },
+            { q: 'Что делает набор иконок единым по стилю?', options: ['Одинаковая толщина линий и скругления', 'Разные цвета у каждой', 'Разный размер'], correct: 0, exp: 'Единая толщина штриха и геометрия объединяют сет.' }
+          ],
+          steps: [
+            'Выбери тему набора: «Школа», «Гейминг», «Погода» или «Еда».',
+            'Создай 6 квадратных фреймов 100×100 px в ряд.',
+            'Собери 6 иконок через примитивы и булевы операции (Union / Subtract).',
+            'Приведи все 6 иконок к одной толщине обводки (или единому залитому стилю) и подпиши их.'
+          ],
+          rubric: [
+            ['Использование Boolean', 'Применены сложение/вычитание фигур', 3],
+            ['Единство стиля', 'Все 6 иконок смотрятся как один набор', 4],
+            ['Читаемость', 'Каждая иконка понятна даже в маленьком размере', 3]
+          ]
+        }
+      },
+      {
+        id: 14, moduleId: 3, title: 'Знак, метафора и создание логотипа', duration: '2 ч',
+        goal: 'Пройти путь от идеи и метафоры до простого запоминающегося логотипа.',
+        diagram: 'boolean_bezier',
+        theory: [
+          { heading: 'Хороший логотип — простой', text: 'Вспомни Nike, Apple или PlayStation — их можно нарисовать палкой на песке за 3 секунды. Не пытайся впихнуть в логотип 10 мелких деталей и градиентов.' },
+          { heading: 'Три типа логотипов', text: 'Шрифтовой (только название, как Google), Знак (символ, как Apple) и Комбинированный (знак + название, самый популярный и понятный вариант для нового бренда).' }
+        ],
+        lifehack: 'Уменьши свой логотип до размера аватарки 32×32 px: если он превратился в кашу — упрощай формы.',
+        practice: {
+          title: 'Логотип для вымышленного молодёжного бренда',
+          frameSize: '1440 × 900 px',
+          tools: 'Shapes, Boolean, Pen Tool, Text',
+          time: '60 мин',
+          quiz: [
+            { q: 'Как проверить, не слишком ли сложный у тебя логотип?', options: ['Уменьшить его до 32×32 px и проверить ч/б версию', 'Покрасить в радугу', 'Добавить тень'], correct: 0, exp: 'Сильный логотип работает в одном цвете и маленьком размере.' },
+            { q: 'Из чего состоит комбинированный логотип?', options: ['Из знака и текстового названия', 'Только из фотографии', 'Из 5 разных шрифтов'], correct: 0, exp: 'Знак запоминается визуально, а текст объясняет название.' }
+          ],
+          steps: [
+            'Придумай название и сферу бренда (например, кофейня «Комета», скейтшоп «Импульс»).',
+            'Собери простой геометрический знак через булевы операции или перо.',
+            'Подбери к знаку шрифтовое написание названия и выровняй их.',
+            'Покажи на одном листе 3 версии: цветную, чёрную на белом и белую на тёмном фоне.'
+          ],
+          rubric: [
+            ['Простота и метафора', 'Знак понятный и не перегружен деталями', 4],
+            ['Работа в ч/б', 'Логотип читается без цвета', 3],
+            ['Баланс знака и текста', 'Гармоничные пропорции и отступы', 3]
+          ]
+        }
+      },
+      {
+        id: 15, moduleId: 3, title: 'Цветовые и шрифтовые константы (мини-гайдлайн)', duration: '2 ч',
+        goal: 'Научиться фиксировать правила фирменного стиля в аккуратном гайдлайне.',
+        diagram: 'rule_60_30_10',
+        theory: [
+          { heading: 'Что такое гайдлайн', text: 'Это инструкция к твоему бренду. Чтобы любой другой дизайнер мог открыть один лист и сразу понять: какие цвета, какие шрифты и какие отступы вокруг логотипа нужно использовать.' },
+          { heading: 'Охранное поле логотипа', text: 'Вокруг логотипа всегда оставляют «неприкосновенную зону», куда нельзя ставить текст или край листа. Обычно её измеряют высотой одной буквы из названия.' }
+        ],
+        lifehack: 'Сохрани основные цвета и шрифты в Figma Styles — так ты сможешь применять их в один клик на всех макетах.',
+        practice: {
+          title: 'Лист мини-гайдлайна для своего бренда',
+          frameSize: '1440 × 1024 px',
+          tools: 'Styles, Grid, Text, Shapes',
+          time: '55 мин',
+          quiz: [
+            { q: 'Зачем логотипу нужно охранное поле?', options: ['Чтобы рядом не прилипали другие элементы', 'Чтобы логотип стал больше', 'Для красоты рамки'], correct: 0, exp: 'Охранное поле сохраняет читаемость и статус знака.' },
+            { q: 'Что обязательно входит в мини-гайдлайн?', options: ['Логотип, HEX-цвета и фирменные шрифты', 'Список сотрудников', 'Цена сайта'], correct: 0, exp: 'Это базовые константы фирменного стиля.' }
+          ],
+          steps: [
+            'Возьми логотип из прошлого занятия.',
+            'Размести на листе 1440×1024 px 4 блока: Логотип с охранным полем, Палитра (с HEX), Шрифтовая пара (H1 + Body) и 1 фирменный паттерн/элемент.',
+            'Сверстай всё по аккуратной сетке с понятными подписями.'
+          ],
+          rubric: [
+            ['Полнота констант', 'Есть логотип, цвета с HEX и шрифты', 4],
+            ['Охранное поле', 'Показана зона безопасности логотипа', 3],
+            ['Оформление листа', 'Выглядит как настоящий документ студии', 3]
+          ]
+        }
+      },
+      {
+        id: 16, moduleId: 3, title: 'Носители бренда и мерч на мокапах', duration: '2 ч',
+        goal: 'Перенести фирменный стиль на реальные предметы: худи, шоппер, бейдж или стикерпак.',
+        diagram: 'figma_basics',
+        theory: [
+          { heading: 'Зачем нужны мокапы', text: 'Логотип на белом фоне выглядит сухо. Но стоит перенести его на худи, стаканчик кофе или бейдж — и бренд сразу оживает. Клиенты и зрители влюбляются именно в носители.' },
+          { heading: 'Секрет реалистичности', text: 'Не растягивай логотип на всю грудь худи. Соблюдай реальный масштаб и добавляй лёгкий режим наложения (Multiply), чтобы логотип повторял тени ткани.' }
+        ],
+        lifehack: 'Даже без сложных 3D-мокапов можно нарисовать аккуратные плоские (flat) носители в Figma: визитку, бейдж на ленте и стикерпак.',
+        practice: {
+          title: 'Комплект носителей бренда (визитка + бейдж + стикер)',
+          frameSize: '1440 × 900 px',
+          tools: 'Frames, Shadows, Mask, Styles',
+          time: '55 мин',
+          quiz: [
+            { q: 'Зачем показывать фирменный стиль на носителях (мокапах)?', options: ['Чтобы увидеть, как бренд живёт в реальном мире', 'Чтобы спрятать логотип', 'Чтобы увеличить размер файла'], correct: 0, exp: 'Носители доказывают, что стиль реально работает.' },
+            { q: 'Какой режим наложения помогает логотипу естественно лечь на светлую ткань?', options: ['Multiply', 'Invert', 'Blur'], correct: 0, exp: 'Multiply пропускает тени и текстуру поверхности.' }
+          ],
+          steps: [
+            'Создай презентационный лист 1440×900 px в фирменных цветах.',
+            'Собери 3 носителя своего бренда: двустороннюю визитку, бейдж участника и мини-стикер.',
+            'Добавь лёгкие мягкие тени (Drop Shadow: Y=12, Blur=32, Opacity=8%) для объёма.'
+          ],
+          rubric: [
+            ['Единство со стилем', 'Использованы цвета и шрифты из гайдлайна', 4],
+            ['Реалистичный масштаб', 'Элементы не гигантские и не микроскопические', 3],
+            ['Подача', 'Аккуратная композиция на одном листе', 3]
+          ]
+        }
+      },
+      {
+        id: 17, moduleId: 3, title: 'Дизайн упаковки и этикетки', duration: '2 ч',
+        goal: 'Научиться проектировать лицевую сторону упаковки с учётом иерархии и полки магазина.',
+        diagram: 'proximity_contrast',
+        theory: [
+          { heading: 'Правило 3 секунд на полке', text: 'Покупатель смотрит на полку мельком. На лицевой стороне этикетки должно быть понятно 3 вещи: что это за продукт, какой у него вкус/особенность и кто бренд.' },
+          { heading: 'Ничего лишнего спереди', text: 'Состав, штрихкод и мелкие адреса убирают на обратную сторону. Спереди — только чистая графика, название, вкус и вес/объём.' }
+        ],
+        lifehack: 'Если делаешь линейку вкусов (например, лимонад: мята, манго, малина) — оставляй композицию одинаковой, меняй только цвет и иллюстрацию вкуса.',
+        practice: {
+          title: 'Этикетка для напитка или шоколада (2 вкуса)',
+          frameSize: '1440 × 900 px',
+          tools: 'Grid, Typography, Vector shapes',
+          time: '60 мин',
+          quiz: [
+            { q: 'Что обязательно должно быть на лицевой стороне упаковки?', options: ['Название, тип продукта, вкус и объём', 'Полный юридический адрес завода', 'Инструкция на 5 языках'], correct: 0, exp: 'Лицевая сторона отвечает за быстрый выбор.' },
+            { q: 'Как показать, что 2 банки напитка относятся к одному бренду?', options: ['Сохранить общую сетку и шрифт, поменяв цвет вкуса', 'Сделать их абсолютно разными', 'Убрать логотип'], correct: 0, exp: 'Единая архитектура этикетки создаёт узнаваемую линейку.' }
+          ],
+          steps: [
+            'Нарисуй 2 одинаковых макета этикетки рядом (например, для лимонада или шоколада).',
+            'Размести логотип, название вкуса, простую векторную графику и вес/объём (например, 330 мл).',
+            'Сделай 2 разных вкуса в единой композиции, поменяв акцентный цвет.'
+          ],
+          rubric: [
+            ['Иерархия этикетки', 'Сразу понятно, что это и какой вкус', 4],
+            ['Линейка из 2 вкусов', 'Единая сетка, разное цветовое кодирование', 4],
+            ['Чистота графики', 'Аккуратный вектор и типографика', 2]
+          ]
+        }
+      },
+      {
+        id: 18, moduleId: 3, title: 'Вёрстка презентации и брендбука', duration: '2 ч',
+        goal: 'Упаковать результаты 3-го модуля в чистую 5-слайдовую презентацию бренда.',
+        diagram: 'bento_ui',
+        theory: [
+          { heading: 'Один слайд — одна мысль', text: 'Презентация — это не реферат. Не пиши на слайде 10 предложений мелким шрифтом. Лучше крупная картинка, короткий заголовок и 1–2 строки вывода.' },
+          { heading: 'Ритм слайдов', text: 'Чередуй светлые и тёмные слайды, крупные макеты и сетки — тогда зритель не заскучает на третьей секунде.' }
+        ],
+        lifehack: 'Используй стандартный формат презентации 16:9 (1920×1080 px) и ставь номер слайда в одном и том же углу.',
+        practice: {
+          title: 'Мини-брендбук на 5 слайдов',
+          frameSize: '5 × (1920 × 1080 px)',
+          tools: 'Frames 16:9, Grid, Export PDF',
+          time: '60 мин',
+          quiz: [
+            { q: 'Какое соотношение сторон у стандартной современной презентации?', options: ['16:9 (1920×1080)', '1:1 (квадрат)', '9:16'], correct: 0, exp: '16:9 идеально заполняет современные мониторы и проекторы.' },
+            { q: 'Сколько главных мыслей должно быть на одном слайде?', options: ['Одна', 'Минимум пять', 'Чем больше, тем лучше'], correct: 0, exp: 'Один слайд = одна чёткая идея.' }
+          ],
+          steps: [
+            'Создай 5 фреймов 1920×1080 px: 1. Обложка, 2. Идея и логотип, 3. Цвета и шрифты, 4. Носители/упаковка, 5. Финальный слайд «Спасибо».',
+            'Соблюдай единые поля (например, 80 px) на всех 5 слайдах.',
+            'Пронумеруй слайды в углу и проверь читаемость всех текстов.'
+          ],
+          rubric: [
+            ['Структура 5 слайдов', 'Логичный рассказ о бренде', 4],
+            ['Единый стиль', 'Общие поля, сетка и нумерация', 3],
+            ['Визуальный ритм', 'Слайды не перегружены текстом', 3]
+          ]
+        }
+      },
+
+      // ==================== МОДУЛЬ 4 (19–24) ====================
+      {
+        id: 19, moduleId: 4, title: 'Как устроен сайт и 12-колоночная сетка', duration: '2 ч',
+        goal: 'Перейти от графики к вебу и освоить стандартную 12-колоночную сетку десктопа.',
+        diagram: 'web_grid_12',
+        widget: 'grid_12_interactive',
+        theory: [
+          { heading: 'Почему именно 12 колонок', text: 'Число 12 уникально: оно делится нацело на 2, 3, 4 и 6. На одной и той же странице ты можешь поставить 2 широких блока (по 6 колонок), ниже 3 карточки (по 4 колонки), а в подвале 4 столбца (по 3 колонки) — и всё идеально выровняется!' },
+          { heading: 'Стандарт десктопа', text: 'Обычно сайт рисуют во фрейме шириной 1440 px, а контент держат внутри контейнера 1160–1200 px по центру, чтобы на широких экранах текст не расползался.' }
+        ],
+        lifehack: 'В Figma ставь: Columns = 12, Type = Center, Width = 76 px, Gutter = 24 px. Получится идеальный контейнер 1176 px.',
+        practice: {
+          title: 'Сетка и раскладка главной страницы сайта',
+          frameSize: '1440 × 1200 px',
+          tools: 'Layout Grid (12 col), Rectangles',
+          time: '50 мин',
+          quiz: [
+            { q: 'Почему в веб-дизайне чаще всего используют 12 колонок?', options: ['12 делится на 2, 3, 4 и 6', 'Так легче считать', 'Больше 12 нельзя сделать в Figma'], correct: 0, exp: 'Это даёт максимальную гибкость для разных блоков на одной странице.' },
+            { q: 'Какая стандартная ширина фрейма для десктопного сайта?', options: ['1440 px', '320 px', '5000 px'], correct: 0, exp: '1440 px — золотой стандарт современного веб-дизайна.' }
+          ],
+          steps: [
+            'Создай фрейм 1440×1200 px и настрой 12-колоночную сетку (Center, Width 76, Gutter 24).',
+            'Сверху нарисуй шапку (Header) на все 12 колонок.',
+            'Ниже разложи секцию из 2 блоков (по 6 колонок) и секцию из 3 карточек (по 4 колонки).',
+            'Убедись, что края всех блоков строго совпадают с краями колонок.'
+          ],
+          rubric: [
+            ['Настройка 12-col сетки', 'Корректные параметры сетки на 1440 px', 4],
+            ['Точность привязки', 'Все блоки ровно стоят по колонкам', 4],
+            ['Отступы между секциями', 'Достаточно воздуха по вертикали', 2]
+          ]
+        }
+      },
+      {
+        id: 20, moduleId: 4, title: 'Путь пользователя (User Flow) и логика экранов', duration: '2 ч',
+        goal: 'Понять, что такое UX и научиться рисовать логику переходов до начала дизайна.',
+        diagram: 'landing_anatomy',
+        theory: [
+          { heading: 'UX против UI', text: 'UX (User Experience) — это логика и удобство: понятно ли, куда нажать и как купить билет. UI (User Interface) — это внешний вид: цвета, шрифты, кнопки. Сначала всегда UX, потом UI.' },
+          { heading: 'Что такое User Flow', text: 'Это простая блок-схема шагов пользователя: Зашёл на сайт → Посмотрел расписание → Нажал «Записаться» → Ввёл имя → Увидел экран «Успешно!».' }
+        ],
+        lifehack: 'Хороший UX — когда пользователь достигает цели за 2–3 клика и ни разу не спрашивает «а куда тут жать?».',
+        practice: {
+          title: 'Схема User Flow для записи на кружок или покупки билета',
+          frameSize: '1440 × 800 px',
+          tools: 'Shapes, Arrows, Text',
+          time: '45 мин',
+          quiz: [
+            { q: 'За что отвечает UX-дизайн?', options: ['За логику, структуру и удобство использования', 'Только за выбор красивых цветов', 'За рисование логотипа'], correct: 0, exp: 'UX — это опыт и путь пользователя.' },
+            { q: 'Что проектируют раньше: User Flow или подбор цветов?', options: ['User Flow', 'Подбор цветов', 'Одновременно'], correct: 0, exp: 'Сначала строят логику, и только потом красят интерфейс.' }
+          ],
+          steps: [
+            'Выбери сценарий: «Покупка билета на концерт» или «Запись в скейт-школу».',
+            'Нарисуй 5–6 прямоугольников-экранов и соедини их стрелками.',
+            'Покажи 1 развилку (например, «Есть аккаунт / Нет аккаунта» или выбор тарифа).',
+            'Добавь финальный экран подтверждения («Вы записаны!»).'
+          ],
+          rubric: [
+            ['Логичность пути', 'Нет тупиков и пропущенных шагов', 4],
+            ['Наличие развилки', 'Продуман выбор пользователя', 3],
+            ['Читаемость схемы', 'Аккуратные блоки и стрелки', 3]
+          ]
+        }
+      },
+      {
+        id: 21, moduleId: 4, title: 'Вайрфреймы — чёрно-белый скелет сайта', duration: '2 ч',
+        goal: 'Научиться быстро собирать чёрно-белые прототипы (Wireframes) без отвлечения на декор.',
+        diagram: 'web_grid_12',
+        theory: [
+          { heading: 'Зачем рисовать серыми квадратами', text: 'Вайрфрейм (Wireframe) — это чертёж сайта. В нём нет фотографий и ярких цветов, только серые блоки, реальные заголовки и кнопки. Его можно переделать за 2 минуты, если структура не работает.' },
+          { heading: 'Никакого Lorem Ipsum', text: 'Пиши в вайрфрейме настоящие заголовки и названия кнопок — от длины текста напрямую зависит размер блоков.' }
+        ],
+        lifehack: 'Используй всего 3 оттенка серого: светлый для фона, средний для карточек/фото, тёмный для текста и главных кнопок.',
+        practice: {
+          title: 'Чёрно-белый вайрфрейм главной страницы',
+          frameSize: '1440 × 1800 px',
+          tools: '12-col Grid, Grayscale Shapes, Text',
+          time: '55 мин',
+          quiz: [
+            { q: 'Что НЕ нужно добавлять в вайрфрейм?', options: ['Яркие фото, тени и сложные градиенты', 'Реальные заголовки', 'Сетку'], correct: 0, exp: 'Вайрфрейм проверяет структуру, а не красоту.' },
+            { q: 'Почему лучше писать реальный текст вместо «рыбы» Lorem Ipsum?', options: ['Сразу видно реальный размер и смысл блоков', 'Так быстрее', 'Lorem Ipsum запрещён'], correct: 0, exp: 'Дизайн строится вокруг реального контента.' }
+          ],
+          steps: [
+            'Создай фрейм 1440×1800 px с 12-колоночной сеткой.',
+            'Нарисуй в оттенках серого: Шапку, Первый экран (заголовок + кнопка + место под фото), Блок из 3 преимуществ и Подвал.',
+            'Напиши везде реальный текст для выбранной темы.',
+            'Проверь отступы между секциями (80–120 px).'
+          ],
+          rubric: [
+            ['Чистый Wireframe', 'Только оттенки серого, без лишнего декора', 3],
+            ['Реальный контент', 'Понятные заголовки и кнопки', 4],
+            ['Соблюдение сетки', 'Всё выровнено по 12 колонкам', 3]
+          ]
+        }
+      },
+      {
+        id: 22, moduleId: 4, title: 'Анатомия лендинга (5 ключевых блоков)', duration: '2 ч',
+        goal: 'Изучить проверенную формулу одностраничного сайта, которая отвечает на все вопросы гостя.',
+        diagram: 'landing_anatomy',
+        theory: [
+          { heading: '5 шагов к действию', text: 'Любой сильный лендинг строится как диалог: 1) Первый экран (кто мы и зачем), 2) О продукте (главные фишки), 3) Проблема и решение (как это работает), 4) Соц. доказательства (отзывы и цифры), 5) Форма заявки (действие).' },
+          { heading: 'Секрет первого экрана', text: 'У тебя есть 5 секунд, чтобы человек не закрыл вкладку. На первом экране должны быть: понятный заголовок, короткое пояснение, 1 главная кнопка и выразительная картинка.' }
+        ],
+        lifehack: 'Не ставь на первом экране 3 одинаковые яркие кнопки — сделай одну главную (залитую) и максимум одну второстепенную (с обводкой).',
+        practice: {
+          title: 'Первый экран (Hero Section) + блок «О продукте»',
+          frameSize: '1440 × 1500 px',
+          tools: 'Grid, Typography, Buttons, Shapes',
+          time: '60 мин',
+          quiz: [
+            { q: 'Сколько секунд обычно есть у первого экрана, чтобы заинтересовать гостя?', options: ['Около 5 секунд', '5 минут', '1 час'], correct: 0, exp: 'Если смысл не ясен сразу, пользователь уходит.' },
+            { q: 'Зачем на лендинге блок «Социальные доказательства»?', options: ['Чтобы вызвать доверие через отзывы и факты', 'Чтобы удлинить страницу', 'Просто по традиции'], correct: 0, exp: 'Люди доверяют опыту других людей и реальным цифрам.' }
+          ],
+          steps: [
+            'Сделай чистовой дизайн Первого экрана (высота ~800 px): логотип, 3–4 пункта меню, крупный H1, подзаголовок, главная кнопка и визуал справа.',
+            'Ниже оформи блок «О продукте» из 3 карточек по 4 колонки каждая.',
+            'Соблюдай единую палитру и чёткую иерархию.'
+          ],
+          rubric: [
+            ['Сильный Первый экран', 'Понятно «что это» и «куда жать» за 5 секунд', 4],
+            ['Блок о продукте', '3 аккуратные карточки по сетке', 3],
+            ['Визуальное качество', 'Чистая типографика и воздух', 3]
+          ]
+        }
+      },
+      {
+        id: 23, moduleId: 4, title: 'UI-кит: кнопки, состояния, поля ввода и карточки', duration: '2 ч',
+        goal: 'Создать собственный мини UI-кит и освоить компоненты в Figma.',
+        diagram: 'bento_ui',
+        theory: [
+          { heading: 'Что такое UI-кит', text: 'Это набор готовых деталей конструктора для сайта: кнопки, поля ввода, теги, карточки. Если изменить главный компонент кнопки, она автоматически обновится на всём сайте.' },
+          { heading: 'Состояния элементов', text: 'Кнопка живая: у неё есть обычное состояние (Default), при наведении мыши (Hover) и неактивное (Disabled). Поле ввода тоже меняется, когда ты в него кликаешь (Focus).' }
+        ],
+        lifehack: 'Удобная высота кнопки на сайте — 44–52 px, а внутренние отступы слева и справа должны быть примерно в 2 раза больше, чем сверху и снизу.',
+        practice: {
+          title: 'Мини UI-кит для своего будущего сайта',
+          frameSize: '1440 × 900 px',
+          tools: 'Components (Ctrl+Alt+K), Auto Layout, States',
+          time: '55 мин',
+          quiz: [
+            { q: 'Какое состояние кнопки показывает реакцию на наведение курсора?', options: ['Hover', 'Disabled', 'Hidden'], correct: 0, exp: 'Hover подсказывает пользователю, что элемент кликабельный.' },
+            { q: 'Зачем превращать кнопку в Компонент в Figma?', options: ['Чтобы менять её один раз, а обновлялась она везде', 'Чтобы она стала цветной', 'Чтобы её нельзя было удалить'], correct: 0, exp: 'Компоненты экономят кучу времени на правках.' }
+          ],
+          steps: [
+            'Собери 2 типа кнопок (Primary и Secondary) в 3 состояниях: Default, Hover, Disabled.',
+            'Нарисуй поле ввода (Input) в состояниях Default и Focus (с синей рамкой).',
+            'Собери 1 универсальную карточку с тегом, заголовком и текстом.',
+            'Преврати основные элементы в компоненты (Ctrl + Alt + K).'
+          ],
+          rubric: [
+            ['Состояния элементов', 'Прорисованы Default, Hover, Disabled, Focus', 4],
+            ['Компоненты', 'Элементы оформлены как Components', 3],
+            ['Аккуратность', 'Ровные отступы внутри кнопок и карточек', 3]
+          ]
+        }
+      },
+      {
+        id: 24, moduleId: 4, title: 'Auto Layout и мобильный адаптив', duration: '2 ч',
+        goal: 'Освоить Auto Layout (Shift + A) и адаптировать десктопный экран под смартфон.',
+        diagram: 'web_grid_12',
+        theory: [
+          { heading: 'Магия Auto Layout', text: 'Auto Layout (Shift + A) превращает группу элементов в умный контейнер. Если ты допишешь текст в кнопку, она сама растянется, сохранив ровные отступы!' },
+          { heading: 'Как делать мобильную версию', text: 'На экране телефона (ширина 375 или 390 px) 12 колонок превращаются в 4, меню прячется в иконку «бургера», а карточки, которые стояли в ряд, встают друг под друга в один столбик.' }
+        ],
+        lifehack: 'На телефоне минимальный размер кликабельной кнопки — 44×44 px, чтобы по ней было удобно попадать пальцем.',
+        practice: {
+          title: 'Мобильная версия первого экрана и карточек',
+          frameSize: '390 × 1200 px',
+          tools: 'Auto Layout (Shift+A), 4-col Grid',
+          time: '55 мин',
+          quiz: [
+            { q: 'Какая горячая клавиша включает Auto Layout в Figma?', options: ['Shift + A', 'Ctrl + Z', 'Alt + F4'], correct: 0, exp: 'Shift + A — главный инструмент современного UI-дизайнера.' },
+            { q: 'Что происходит с 3 карточками в ряд при переходе на экран телефона?', options: ['Они выстраиваются вертикально друг под другом', 'Они сжимаются до 50 px', 'Они удаляются'], correct: 0, exp: 'Вертикальный стек сохраняет читаемость на узком экране.' }
+          ],
+          steps: [
+            'Создай мобильный фрейм шириной 390 px (iPhone 14/15) и сетку на 4 колонки (Margin 16 px).',
+            'Перенеси свой Первый экран из 22-го урока: убери пункты меню в иконку «бургера», уменьши H1 до 32–36 px.',
+            'Выстрой 3 карточки вертикально с помощью Auto Layout (отступ 16 px).',
+            'Сделай главную кнопку на всю ширину контейнера (Fill Container).'
+          ],
+          rubric: [
+            ['Использование Auto Layout', 'Кнопки и стек карточек собраны на Auto Layout', 4],
+            ['Удобство на мобилке', 'Крупные кнопки, читаемый шрифт ≥15 px', 4],
+            ['Аккуратность', 'Соблюдены боковые поля 16 px', 2]
+          ]
+        }
+      },
+
+      // ==================== МОДУЛЬ 5 (25–28) ====================
+      {
+        id: 25, moduleId: 5, title: 'Современные веб-стили: минимализм, Bento UI и необрутализм', duration: '2 ч',
+        goal: 'Научиться различать актуальные тренды в UI и собрать секцию в стиле Bento UI.',
+        diagram: 'bento_ui',
+        theory: [
+          { heading: 'Три главных стиля сегодня', text: 'Минимализм — максимум воздуха, тонкие линии 1px и 1 акцент (как этот сайт). Bento UI — модульные карточки разного размера со скруглениями (как у Apple). Необрутализм — толстые чёрные обводки, жёсткие тени и дерзкие цвета.' },
+          { heading: 'Секрет Bento UI', text: 'Все карточки стоят с одинаковыми промежутками (например, 16 px) и одинаковым скруглением углов (16–24 px). Внутри каждой карточки — одна короткая мысль.' }
+        ],
+        lifehack: 'Не смешивай 3 стиля на одном сайте — выбери один и держи его до самого подвала.',
+        practice: {
+          title: 'Секция портфолио / «Обо мне» в стиле Bento UI',
+          frameSize: '1440 × 840 px',
+          tools: 'Auto Layout, Corner Radius, Grid',
+          time: '55 мин',
+          quiz: [
+            { q: 'Откуда пошло название стиля Bento UI?', options: ['От японских коробочек для еды с отсеками', 'От имени дизайнера', 'От шрифта'], correct: 0, exp: 'Бенто-бокс аккуратно раскладывает разные элементы по ячейкам.' },
+            { q: 'Что характерно для необрутализма?', options: ['Толстые чёрные обводки и резкие тени без размытия', 'Пастельные градиенты', 'Отсутствие границ'], correct: 0, exp: 'Необрутализм намеренно выглядит смело и контрастно.' }
+          ],
+          steps: [
+            'Собери сетку из 5–6 карточек разного размера в стиле Bento UI на фрейме 1440×840 px.',
+            'Заполни карточки о себе или своём проекте: главная карточка, 1 крупная цифра, любимые инструменты, мини-галерея и кнопка связи.',
+            'Сделай везде одинаковый отступ между карточками (16 px) и одинаковый радиус углов (20 px).'
+          ],
+          rubric: [
+            ['Соблюдение стиля Bento', 'Разные размеры ячеек, но единые отступы и радиусы', 4],
+            ['Контент в карточках', '1 карточка = 1 понятная мысль', 3],
+            ['Эстетика', 'Чистый контраст и типографика', 3]
+          ]
+        }
+      },
+      {
+        id: 26, moduleId: 5, title: 'Сбор мудборда и перенос стиля в интерфейс', duration: '2 ч',
+        goal: 'Научиться работать с референсами (не копировать, а заимствовать приёмы) и собирать мудборд.',
+        diagram: 'figma_basics',
+        theory: [
+          { heading: 'Референсы — это нормально', text: 'Даже арт-директора не придумывают всё из головы. Они собирают мудборд (доску настроения) из 8–12 удачных примеров: откуда-то берут сетку, откуда-то — настроение цвета, а откуда-то — стиль кнопок.' },
+          { heading: 'Как не скатиться в плагиат', text: 'Никогда не копируй один сайт целиком. Смешивай приёмы из 3–4 разных источников и пропускай через свою задачу.' }
+        ],
+        lifehack: 'Подписывай на мудборде короткими стикерами, ЧТО именно тебе понравилось в каждом примере (например: «крутая кнопка», «чистый шрифт»).',
+        practice: {
+          title: 'Мудборд + стилевая карточка (Style Tile)',
+          frameSize: '1920 × 1080 px',
+          tools: 'Frames, Color Picker, Text',
+          time: '50 мин',
+          quiz: [
+            { q: 'Зачем дизайнеры собирают мудборд перед началом работы?', options: ['Чтобы нащупать визуальное настроение и приёмы', 'Чтобы скопировать чужой сайт 1 в 1', 'Чтобы потратить время'], correct: 0, exp: 'Мудборд задаёт вектор и экономит часы поисков.' },
+            { q: 'Что такое Style Tile?', options: ['Лист с цветами, шрифтами и примером кнопок будущего сайта', 'Плитка для пола', 'Карта сайта'], correct: 0, exp: 'Style Tile показывает стиль интерфейса до отрисовки всех страниц.' }
+          ],
+          steps: [
+            'Собери на левой половине фрейма 6–8 референсов под тему твоего будущего итогового проекта.',
+            'Подпиши под каждым, какой приём ты берёшь.',
+            'На правой половине собери свой Style Tile: 3 цвета, 2 шрифта и 1 пример карточки.'
+          ],
+          rubric: [
+            ['Осознанный мудборд', 'Есть подписи, что именно взято из референсов', 4],
+            ['Style Tile', 'Стиль перенесён в цвета, шрифты и карточку', 4],
+            ['Аккуратность', 'Чистая доска без хаоса', 2]
+          ]
+        }
+      },
+      {
+        id: 27, moduleId: 5, title: 'Прототипирование в Figma: переходы, меню и поп-апы', duration: '2 ч',
+        goal: 'Оживить статичный макет с помощью вкладки Prototype: клики, скролл и всплывающие окна.',
+        diagram: 'landing_anatomy',
+        theory: [
+          { heading: 'Вкладка Prototype', text: 'Переключись в правой панели с Design на Prototype. Теперь от любой кнопки можно протянуть синюю стрелку к другому экрану — и сайт станет кликабельным!' },
+          { heading: 'Open Overlay и Smart Animate', text: 'Для всплывающего окна заявки (поп-апа) используй действие Open Overlay + галочку Add background behind overlay. А Smart Animate плавно анимирует одинаковые слои между экранами.' }
+        ],
+        lifehack: 'Нажми на кнопку Play (▶) в правом верхнем углу Figma, чтобы протестировать свой кликабельный сайт как настоящий.',
+        practice: {
+          title: 'Кликабельный прототип с меню и поп-апом заявки',
+          frameSize: '1440 × 900 px + Overlay 480 × 520 px',
+          tools: 'Prototype tab, Open Overlay, Smart Animate',
+          time: '55 мин',
+          quiz: [
+            { q: 'Какое действие в Prototype лучше всего подходит для всплывающего окна заявки?', options: ['Open Overlay', 'Delete Frame', 'Back'], correct: 0, exp: 'Open Overlay открывает окно поверх текущей страницы.' },
+            { q: 'Что делает анимация Smart Animate?', options: ['Плавно перемещает и меняет слои с одинаковыми именами', 'Просто резко меняет экран', 'Добавляет звук'], correct: 0, exp: 'Smart Animate создаёт плавные микроанимации.' }
+          ],
+          steps: [
+            'Возьми свой первый экран сайта и нарисуй рядом всплывающее окно «Оставить заявку» (480×520 px) с крестиком закрытия.',
+            'Во вкладке Prototype свяжи главную кнопку с поп-апом через Open Overlay (по центру, с затемнением фона).',
+            'Настрой кнопку закрытия (Close Overlay) и переход на экран «Спасибо!».',
+            'Запусти превью (▶) и проверь все клики.'
+          ],
+          rubric: [
+            ['Рабочие переходы', 'Кнопки открывают и закрывают поп-ап без багов', 5],
+            ['Плавность', 'Настроена анимация Dissolve или Smart Animate', 3],
+            ['Дизайн поп-апа', 'Чистая форма с полями и крестиком', 2]
+          ]
+        }
+      },
+      {
+        id: 28, moduleId: 5, title: 'Оформление дизайн-кейса для портфолио', duration: '2 ч',
+        goal: 'Научиться красиво подавать свои работы так, чтобы ими хотелось поделиться.',
+        diagram: 'bento_ui',
+        theory: [
+          { heading: 'Кейс — это история, а не просто скриншот', text: 'Если просто кинуть картинку сайта, зритель не поймёт, как ты думал. Хороший кейс показывает: 1) Обложку, 2) Задачу, 3) Сетку и цвета, 4) Главные экраны, 5) Мобильную версию.' },
+          { heading: 'Упаковка для Behance / Dprofile', text: 'Обычно кейс собирают в длинный вертикальный фрейм шириной 1400 px, где блоки плавно сменяют друг друга.' }
+        ],
+        lifehack: 'Добавляй воздух вокруг скриншотов макетов и клади их в аккуратные рамки браузера или телефона — работа сразу выглядит на уровень выше.',
+        practice: {
+          title: 'Оформление мини-кейса из прошлых работ',
+          frameSize: '1400 × 2800 px',
+          tools: 'Frames, Mockups, Typography',
+          time: '60 мин',
+          quiz: [
+            { q: 'Что должно быть на самом верху дизайн-кейса?', options: ['Яркая обложка с названием проекта и лучшим экраном', 'Длинный текст на 3 страницы', 'Список шрифтов'], correct: 0, exp: 'Обложка цепляет внимание и задаёт тон.' },
+            { q: 'Зачем показывать в кейсе цвета и шрифты?', options: ['Чтобы показать системный подход дизайнера', 'Чтобы растянуть картинку', 'Это не нужно'], correct: 0, exp: 'Это доказывает, что дизайн продуман до мелочей.' }
+          ],
+          steps: [
+            'Создай вертикальный фрейм 1400×2800 px.',
+            'Собери 4 секции: Обложка проекта, Короткая задача (2–3 строки), Палитра + шрифты, Презентация главного экрана.',
+            'Проверь единый стиль оформления всего кейса.'
+          ],
+          rubric: [
+            ['Сторителлинг', 'Понятно, что это за проект и какую задачу он решает', 4],
+            ['Подача экранов', 'Макеты аккуратно вписаны и не обрезаны', 4],
+            ['Чистота', 'Ровные отступы и типографика', 2]
+          ]
+        }
+      },
+
+      // ==================== МОДУЛЬ 6: ИТОГОВЫЙ ПРОЕКТ (29–34) ====================
+      {
+        id: 29, moduleId: 6, title: 'Итоговый проект: выбор идеи, бриф и референсы', duration: '2 ч',
+        goal: 'Выбрать тему итогового проекта (бренд + сайт), заполнить бриф и собрать мудборд.',
+        diagram: 'figma_basics',
+        theory: [
+          { heading: 'Финальный босс курса', text: 'За следующие 6 занятий ты пройдёшь полный путь настоящего дизайнера: придумаешь свой бренд, нарисуешь логотип и соберёшь кликабельный лендинг на десктоп и телефон.' },
+          { heading: 'Как заполнить бриф', text: 'Ответь на 4 вопроса: 1) Что это за проект? 2) Для кого он (аудитория)? 3) Какое у него настроение (3 слова)? 4) Какое главное действие на сайте (купить, записаться, скачать)?' }
+        ],
+        lifehack: 'Если не знаешь, какую тему выбрать — загляни на страницу «Итоговый проект» и нажми «Сгенерировать идею бренда»!',
+        practice: {
+          title: 'Этап 1: Бриф и мудборд итогового проекта',
+          frameSize: '1920 × 1080 px',
+          tools: 'Text, Images, Frames',
+          time: '60 мин',
+          quiz: [
+            { q: 'С чего начинается любой реальный дизайн-проект?', options: ['С брифа и понимания задачи', 'С выбора анимации кнопок', 'С экспорта в PNG'], correct: 0, exp: 'Без брифа непонятно, что и для кого мы делаем.' },
+            { q: 'Сколько слов достаточно, чтобы описать характер бренда?', options: ['3 точных прилагательных', '50 предложений', 'Ни одного'], correct: 0, exp: 'Например: «дерзкий, технологичный, минималистичный».' }
+          ],
+          steps: [
+            'Выбери тему проекта (свою или из генератора на вкладке «Итоговый проект»).',
+            'Оформи слайд с брифом: название, суть, аудитория, 3 слова характера и главная цель сайта.',
+            'Собери рядом мудборд из 6–8 референсов по цвету, шрифту и настроению.'
+          ],
+          rubric: [
+            ['Чёткий бриф', 'Есть ответы на все 4 вопроса', 4],
+            ['Релевантный мудборд', 'Референсы подходят выбранной теме', 4],
+            ['Оформление', 'Аккуратный стартовый лист проекта', 2]
+          ]
+        }
+      },
+      {
+        id: 30, moduleId: 6, title: 'Итоговый проект: логотип и фирменный стиль', duration: '2 ч',
+        goal: 'Создать логотип, цветовую палитру 60–30–10 и шрифтовую пару итогового бренда.',
+        diagram: 'itten_schemes',
+        theory: [
+          { heading: 'Айдентика — фундамент сайта', text: 'Когда у тебя уже есть логотип, 3 точных цвета и 2 шрифта, рисовать сайт становится в разы проще — тебе не придётся каждый раз гадать, каким цветом покрасить кнопку.' }
+        ],
+        lifehack: 'Сразу проверь, как твой логотип смотрится в маленьком размере в шапке сайта (высота ~32–40 px).',
+        practice: {
+          title: 'Этап 2: Логотип и мини-гайдлайн итогового бренда',
+          frameSize: '1440 × 900 px',
+          tools: 'Pen Tool, Boolean, Color & Text Styles',
+          time: '60 мин',
+          quiz: [
+            { q: 'Какой высоты обычно делают логотип в шапке сайта?', options: ['32–40 px', '400 px', '5 px'], correct: 0, exp: 'Логотип должен быть заметен, но не съедать пол-экрана.' },
+            { q: 'Зачем сохранять цвета итогового бренда в Figma Styles?', options: ['Для быстрой и точной работы на всех экранах сайта', 'Для красоты', 'Это обязательно для экспорта'], correct: 0, exp: 'Стили гарантируют, что оттенки не «поплывут».' }
+          ],
+          steps: [
+            'Нарисуй простой векторный логотип для своего итогового бренда.',
+            'Подбери палитру по кругу Иттена и правилу 60–30–10, сохрани в Styles.',
+            'Выбери шрифтовую пару (H1 + Body) и оформи лист мини-гайдлайна.'
+          ],
+          rubric: [
+            ['Логотип', 'Чистый вектор, читается в шапке сайта', 4],
+            ['Палитра и шрифты', 'Гармоничные сочетания, есть контраст', 4],
+            ['Системность', 'Цвета и шрифты готовы к переносу в веб', 2]
+          ]
+        }
+      },
+      {
+        id: 31, moduleId: 6, title: 'Итоговый проект: UX-прототип лендинга на 5 блоков', duration: '2 ч',
+        goal: 'Собрать полный чёрно-белый вайрфрейм итогового лендинга по формуле 5 блоков.',
+        diagram: 'landing_anatomy',
+        theory: [
+          { heading: 'Скелет всего сайта', text: 'Собираем все 5 блоков на одном фрейме 1440 px: 1) Первый экран, 2) О продукте (3–4 карточки), 3) Как это работает / Решение, 4) Отзывы или цифры, 5) Форма заявки и подвал.' }
+        ],
+        lifehack: 'Прочитай свой вайрфрейм сверху вниз глазами новичка: всё ли понятно без единой картинки? Если да — UX готов!',
+        practice: {
+          title: 'Этап 3: Полный вайрфрейм итогового лендинга',
+          frameSize: '1440 × 3400 px',
+          tools: '12-col Grid, Grayscale Wireframe, Real Copy',
+          time: '60 мин',
+          quiz: [
+            { q: 'Сколько смысловых блоков входит в базовую структуру нашего итогового лендинга?', options: ['5 блоков', '1 блок', '20 блоков'], correct: 0, exp: 'Первый экран, О продукте, Решение, Доверие, Форма заявки.' },
+            { q: 'Нужно ли в вайрфрейме прописывать реальные тексты и кнопки?', options: ['Да, обязательно', 'Нет, можно оставить пустые квадраты', 'Только в подвале'], correct: 0, exp: 'Текст определяет структуру и размер блоков.' }
+          ],
+          steps: [
+            'Создай фрейм 1440×3400 px с 12-колоночной сеткой.',
+            'Разложи в оттенках серого все 5 смысловых блоков + шапку и подвал.',
+            'Напиши реальные заголовки, описания карточек, 2–3 отзыва и поля формы.',
+            'Проверь отступы между секциями (100–120 px).'
+          ],
+          rubric: [
+            ['Все 5 блоков', 'Соблюдена полная структура лендинга', 4],
+            ['Реальные тексты', 'Понятный смысл без Lorem Ipsum', 3],
+            ['Сетка', 'Ровная привязка к 12 колонкам', 3]
+          ]
+        }
+      },
+      {
+        id: 32, moduleId: 6, title: 'Итоговый проект: чистовой UI-дизайн десктопной версии', duration: '2 ч',
+        goal: 'Натянуть фирменный стиль, графику и UI-кит на вайрфрейм и получить готовый сайт.',
+        diagram: 'bento_ui',
+        theory: [
+          { heading: 'От скелета к чистовому UI', text: 'Продублируй вайрфрейм (чтобы сохранить его для кейса!) и начинай одевать копию в фирменный стиль: примени цвета, шрифты, добавь иконки, фото/иллюстрации и аккуратные кнопки.' }
+        ],
+        lifehack: 'Чередуй фон секций (например, белый #FFFFFF и мягкий светло-серый #FAFAFA), чтобы блоки естественно отделялись друг от друга.',
+        practice: {
+          title: 'Этап 4: Чистовой десктоп-дизайн лендинга',
+          frameSize: '1440 × 3400 px',
+          tools: 'Styles, Components, Auto Layout, Masks',
+          time: '60 мин',
+          quiz: [
+            { q: 'Почему вайрфрейм лучше продублировать перед покраской?', options: ['Чтобы потом показать «До / После» в портфолио', 'Иначе Figma зависнет', 'Не нужно дублировать'], correct: 0, exp: 'Показ процесса очень ценится в дизайн-кейсах.' },
+            { q: 'Как мягко отделить одну секцию сайта от другой?', options: ['Слегка поменять оттенок фона и дать воздух', 'Провести жирную красную линию', 'Никак'], correct: 0, exp: 'Чередование фона и отступов создаёт чистый ритм.' }
+          ],
+          steps: [
+            'Продублируй фрейм с вайрфреймом.',
+            'Примени фирменные шрифты, цвета (60–30–10) и логотип.',
+            'Заполни плейсхолдеры фотографиями или аккуратными векторными иллюстрациями.',
+            'Проверь контрастность всех кнопок и текстов.'
+          ],
+          rubric: [
+            ['Фирменный стиль', 'Сайт полностью соответствует гайдлайну', 4],
+            ['Визуальная чистота', 'Нет визуального мусора, ровные отступы', 4],
+            ['Детализация', 'Проработаны кнопки, иконки, форма и подвал', 2]
+          ]
+        }
+      },
+      {
+        id: 33, moduleId: 6, title: 'Итоговый проект: мобильный адаптив и кликабельный прототип', duration: '2 ч',
+        goal: 'Сделать мобильную версию лендинга и оживить сайт кликабельными переходами.',
+        diagram: 'web_grid_12',
+        theory: [
+          { heading: 'Адаптив + Интерактив', text: 'Сегодня больше половины людей открывают сайты с телефона. Собери мобильную версию (390 px) минимум первых 3 блоков и свяжи главную кнопку на десктопе с поп-апом заявки.' }
+        ],
+        lifehack: 'Привяжи пункты меню в шапке через Scroll To к нужным секциям лендинга — сайт будет плавно прокручиваться по клику!',
+        practice: {
+          title: 'Этап 5: Мобилка (390 px) + интерактивный прототип',
+          frameSize: '390 × 2400 px + Prototype',
+          tools: 'Auto Layout, 4-col Grid, Prototype',
+          time: '60 мин',
+          quiz: [
+            { q: 'Какое действие в Prototype заставит страницу плавно прокрутиться к форме заявки?', options: ['Scroll To', 'Open Link', 'Close Overlay'], correct: 0, exp: 'Scroll To с галочкой Animate плавно ведёт к выбранному блоку.' },
+            { q: 'Что важно проверить на мобильной версии?', options: ['Чтобы не было слишком мелкого текста и обрезанных кнопок', 'Чтобы остались 12 колонок', 'Чтобы фон стал чёрным'], correct: 0, exp: 'Комфортный шрифт от 15 px и крупные кнопки — база мобильного UX.' }
+          ],
+          steps: [
+            'Адаптируй минимум 3 первых блока лендинга под ширину 390 px на 4-колоночной сетке.',
+            'На десктопе настрой Scroll To для пунктов меню в шапке.',
+            'Свяжи главную кнопку с поп-апом заявки (Open Overlay) и экраном «Заявка отправлена!».',
+            'Прокликай весь прототип в режиме Play (▶).'
+          ],
+          rubric: [
+            ['Мобильный адаптив', 'Удобная вертикальная вёрстка на 390 px', 4],
+            ['Интерактивность', 'Работает скролл по меню и поп-ап заявки', 4],
+            ['Отсутствие багов', 'Ничего не обрезается в превью', 2]
+          ]
+        }
+      },
+      {
+        id: 34, moduleId: 6, title: 'Итоговый проект: упаковка кейса и 3-минутная защита', duration: '2 ч',
+        goal: 'Оформить финальный кейс для портфолио и подготовить уверенную 3-минутную защиту.',
+        diagram: 'bento_ui',
+        theory: [
+          { heading: 'Формула 3-минутной защиты', text: '1) 30 сек — Что за бренд и для кого он. 2) 45 сек — Показ логотипа, цветов и шрифтов (почему выбраны именно они). 3) 60 сек — Живой показ кликабельного сайта и мобилки. 4) 45 сек — Что было самым сложным и чем ты гордишься.' },
+          { heading: 'Ты прошёл 68 часов!', text: 'У тебя в руках уже не учебные картинки, а настоящий комплексный проект: айдентика + UX + UI + прототип. Это отличный старт в профессии.' }
+        ],
+        lifehack: 'Перед защитой один раз проговори свой рассказ вслух с таймером на 3 минуты — будешь чувствовать себя в 10 раз увереннее.',
+        practice: {
+          title: 'Этап 6: Финальный кейс и сдача проекта',
+          frameSize: '1400 × 3600 px (Кейс) + Ссылка на прототип',
+          tools: 'Export PNG/PDF, Figma Share Link',
+          time: '60 мин',
+          quiz: [
+            { q: 'Сколько примерно должна длиться чёткая презентация итогового проекта?', options: ['Около 3 минут', '45 минут', '10 секунд'], correct: 0, exp: '3 минуты — идеальный формат питча, чтобы удержать внимание.' },
+            { q: 'Что лучше показать на защите вживую?', options: ['Кликабельный прототип в режиме Play', 'Только список слоёв', 'Пустой фрейм'], correct: 0, exp: 'Живые клики производят максимальное впечатление.' }
+          ],
+          steps: [
+            'Собери финальный кейс: Обложка → Бриф → Логотип и цвета → Вайрфрейм → Чистовой сайт → Мобилка.',
+            'Открой доступ к файлу Figma по ссылке (Anyone with the link can view).',
+            'Пройди чек-лист готовности к защите на странице «Итоговый проект».',
+            'Вставь финальную ссылку ниже и нажми «Сдать практику»!'
+          ],
+          rubric: [
+            ['Целостность проекта', 'Бренд и сайт работают как единая система', 4],
+            ['Упаковка кейса', 'Чистая, красивая презентация всех этапов', 3],
+            ['Готовность к защите', 'Рабочая ссылка на кликабельный прототип', 3]
+          ]
+        }
+      }
+    ];
+
+    // 10 крутых идей для генератора итогового проекта
+    const PROJECT_IDEAS = [
+      { name: 'SKATE LAB', niche: 'Крытый скейт-парк и школа трюков', audience: 'Подростки 12–17 лет', vibe: 'Дерзкий, уличный, динамичный', cta: 'Записаться на пробную тренировку' },
+      { name: 'PIXEL FORGE', niche: 'Инди-студия 2D-игр и геймджемов', audience: 'Геймеры и молодые разработчики', vibe: 'Технологичный, неоновый, игровой', cta: 'Скачать демо-версию' },
+      { name: 'LAYER 3D', niche: 'Мастерская 3D-печати и прототипирования', audience: 'Школьники, мейкеры, косплееры', vibe: 'Чистый минимализм, инженерный', cta: 'Рассчитать печать модели' },
+      { name: 'SOUNDWAVE 2027', niche: 'Молодёжный музыкальный уикенд-фестиваль', audience: 'Любители инди и электроники', vibe: 'Яркий, контрастный, атмосферный', cta: 'Купить билет на 2 дня' },
+      { name: 'MATCHA & MOSS', niche: 'Эко-кофейня и коворкинг для учёбы', audience: 'Старшеклассники и студенты', vibe: 'Спокойный, природный, уютный', cta: 'Забронировать столик' },
+      { name: 'KINETIC MERCH', niche: 'Бренд лимитированных худи и стикерпаков', audience: 'Фанаты уличной моды', vibe: 'Смелый, типографический, контрастный', cta: 'Смотреть новый дроп' },
+      { name: 'ORBITA CAMP', niche: 'Летний научный лагерь по космосу и роботам', audience: 'Ученики 5–9 классов и их родители', vibe: 'Футуристичный, чистый, вдохновляющий', cta: 'Оставить заявку на смену' },
+      { name: 'FRAME BY FRAME', niche: 'Онлайн-клуб мобильной съёмки и монтажа', audience: 'Юные блогеры и клипмейкеры', vibe: 'Кинематографичный, тёмный UI', cta: 'Начать бесплатный урок' },
+      { name: 'VELO CITY', niche: 'Сервис проката и кастомизации городских велосипедов', audience: 'Активные горожане 14–25 лет', vibe: 'Свежий, модульный, Bento UI', cta: 'Выбрать маршрут и байк' },
+      { name: 'INK & PAPER', niche: 'Магазин скетчбуков, маркеров и комиксов', audience: 'Начинающие художники и иллюстраторы', vibe: 'Тёплый, редакционный, аккуратный', cta: 'Собрать стартовый набор' },
+    ];
+
+    const DEFENSE_ITEMS = [
+      'Логотип чётко читается в шапке сайта и в ч/б варианте',
+      'Цвета соблюдают правило 60–30–10, весь текст контрастный',
+      'На лендинге есть все 5 смысловых блоков без Lorem Ipsum',
+      'Сделана мобильная версия (390 px) с удобными кнопками',
+      'Прототип кликается в режиме Play (меню скроллит, поп-ап открывается)',
+      'Открыт доступ к файлу Figma по ссылке (Anyone with the link)',
+      'Отрепетирован 3-минутный рассказ о проекте с таймером',
+    ];
+
+    // =========================================================================
+    // 3. СОСТОЯНИЕ И LOCALSTORAGE
+    // =========================================================================
+
+    const STORAGE_KEY = 'designBaseCourseProgress_v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            theoryDone: parsed.theoryDone || {},
+            practiceDone: parsed.practiceDone || {},
+            checklists: parsed.checklists || {},
+            submissions: parsed.submissions || {},
+            quizAnswers: parsed.quizAnswers || {},
+            defenseChecklist: parsed.defenseChecklist || {},
+            lastVisited: parsed.lastVisited || null,
+          };
+        }
+      } catch (e) {
+        console.error('Ошибка чтения localStorage', e);
+      }
+      return {
+        theoryDone: {},
+        practiceDone: {},
+        checklists: {},
+        submissions: {},
+        quizAnswers: {},
+        defenseChecklist: {},
+        lastVisited: null,
+      };
+    }
+
+    let STATE = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      } catch (e) {
+        console.error('Ошибка сохранения localStorage', e);
+      }
+      updateHeaderProgress();
+    }
+
+    function getStats() {
+      const totalLessons = LESSONS.length;
+      const theoryCount = Object.values(STATE.theoryDone).filter(Boolean).length;
+      const practiceCount = Object.values(STATE.practiceDone).filter(Boolean).length;
+      const totalSteps = totalLessons * 2;
+      const doneSteps = theoryCount + practiceCount;
+      const percent = Math.round((doneSteps / totalSteps) * 100);
+      return { totalLessons, theoryCount, practiceCount, percent };
+    }
+
+    function getModuleStats(moduleId) {
+      const modLessons = LESSONS.filter((l) => l.moduleId === moduleId);
+      const total = modLessons.length * 2;
+      let done = 0;
+      modLessons.forEach((l) => {
+        if (STATE.theoryDone[l.id]) done++;
+        if (STATE.practiceDone[l.id]) done++;
+      });
+      return { done, total, percent: Math.round((done / total) * 100) };
+    }
+
+    function updateHeaderProgress() {
+      const { percent } = getStats();
+      const bar = document.getElementById('header-progress-bar');
+      const txt = document.getElementById('header-progress-text');
+      if (bar) bar.style.width = percent + '%';
+      if (txt) txt.textContent = percent + '%';
+    }
+
+    // =========================================================================
+    // 4. ВСПОМОГАТЕЛЬНЫЕ UI-ФУНКЦИИ (TOAST, MODALS, ФИЛЬТРЫ)
+    // =========================================================================
+
+    function showToast(message, type = 'default') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-ink text-white border-ink'
+        : 'bg-white text-ink border-line';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-sm font-medium flex items-center gap-2 fade-in ${colors}`;
+      el.innerHTML = `<span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 2600);
+    }
+
+    function closeModal() {
+      const bd = document.getElementById('modal-backdrop');
+      bd.classList.add('hidden');
+      bd.classList.remove('flex');
+    }
+
+    function openResetModal() {
+      const bd = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = `
+        <h3 class="text-lg font-bold text-ink mb-2">Сбросить весь прогресс?</h3>
+        <p class="text-sm text-muted mb-6">Все отметки о прочитанной теории, сданных практиках, чек-листах и сохранённых ссылках Figma будут удалены.</p>
+        <div class="flex items-center justify-end gap-2">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink hover:bg-gray-50">Отмена</button>
+          <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700">Сбросить</button>
+        </div>
+      `;
+      bd.classList.remove('hidden');
+      bd.classList.add('flex');
+    }
+
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      STATE = loadState();
+      updateHeaderProgress();
+      closeModal();
+      showToast('Прогресс сброшен');
+      render();
+    }
+
+    function openExportModal() {
+      const bd = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      const jsonStr = JSON.stringify(STATE, null, 2);
+      box.innerHTML = `
+        <h3 class="text-lg font-bold text-ink mb-2">Экспорт прогресса</h3>
+        <p class="text-sm text-muted mb-3">Скопируй JSON-код ниже, чтобы сохранить резервную копию или перенести прогресс.</p>
+        <textarea id="export-textarea" readonly class="w-full h-36 p-3 text-xs font-mono bg-canvas border border-line rounded-xl mb-4 focus:outline-none">${jsonStr}</textarea>
+        <div class="flex items-center justify-end gap-2">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink hover:bg-gray-50">Закрыть</button>
+          <button onclick="copyExportJson()" class="px-4 py-2 rounded-lg bg-accent text-white text-sm font-medium hover:bg-accentHover">Скопировать</button>
+        </div>
+      `;
+      bd.classList.remove('hidden');
+      bd.classList.add('flex');
+    }
+
+    function copyExportJson() {
+      const ta = document.getElementById('export-textarea');
+      if (ta) {
+        ta.select();
+        document.execCommand('copy');
+        showToast('Прогресс скопирован в буфер обмена', 'success');
+      }
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // Мобильное меню
+    document.getElementById('mobile-nav-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-nav-menu').classList.toggle('hidden');
+    });
+
+    // Мобильный сайдбар уроков
+    function toggleMobileSidebar(forceClose = false) {
+      const sidebar = document.getElementById('lesson-sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (forceClose) {
+        sidebar.classList.add('hidden');
+        overlay.classList.add('hidden');
+        return;
+      }
+      const isHidden = sidebar.classList.contains('hidden');
+      if (isHidden) {
+        sidebar.classList.remove('hidden');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('hidden');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('mobile-sidebar-btn').addEventListener('click', () => toggleMobileSidebar());
+    document.getElementById('sidebar-overlay').addEventListener('click', () => toggleMobileSidebar(true));
+
+    // Состояние фильтров каталогов
+    let theoryFilterModule = 'all';
+    let theorySearchQuery = '';
+    let practiceFilterModule = 'all';
+    let practiceFilterStatus = 'all';
+    let currentIdeaIndex = 0;
+
+    // =========================================================================
+    // 5. ИНТЕРАКТИВНЫЕ ВИДЖЕТЫ ВНУТРИ ТЕОРИИ
+    // =========================================================================
+
+    const ITTEN_PRESETS = {
+      mono: {
+        label: 'Монохромная (Инди)',
+        bg: '#0F172A',
+        card: '#1E293B',
+        text: '#F8FAFC',
+        muted: '#94A3B8',
+        accent: '#38BDF8',
+        accentText: '#0F172A',
+        desc: '60% тёмно-синий фон · 30% графитовые блоки · 10% небесно-голубой акцент',
+      },
+      comp: {
+        label: 'Комплементарная (Рейв)',
+        bg: '#18181B',
+        card: '#27272A',
+        text: '#FFFFFF',
+        muted: '#A1A1AA',
+        accent: '#F97316',
+        accentText: '#FFFFFF',
+        desc: '60% глубокий тёмный · 30% сине-серый · 10% огненно-оранжевый акцент',
+      },
+      analog: {
+        label: 'Аналоговая (Акустика)',
+        bg: '#F0FDF4',
+        card: '#DCFCE7',
+        text: '#14532D',
+        muted: '#15803D',
+        accent: '#0D9488',
+        accentText: '#FFFFFF',
+        desc: '60% мятный фон · 30% хвойный текст · 10% бирюзовый акцент',
+      },
+      triad: {
+        label: 'Триада (Фестиваль)',
+        bg: '#FFFBEB',
+        card: '#FEF3C7',
+        text: '#1E1B4B',
+        muted: '#4338CA',
+        accent: '#E11D48',
+        accentText: '#FFFFFF',
+        desc: '60% тёплый кремовый · 30% глубокий индиго · 10% малиновый акцент',
+      },
+    };
+
+    function renderIttenWidget(activeKey = 'mono') {
+      const p = ITTEN_PRESETS[activeKey];
+      return `
+        <div id="itten-widget" class="rounded-2xl border border-line bg-white p-5 sm:p-6 my-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">Интерактив · Попробуй сам</span>
+              <h4 class="text-base font-bold text-ink mt-0.5">Симулятор схем Иттена и правила 60–30–10</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${Object.entries(ITTEN_PRESETS).map(([k, v]) => `
+                <button onclick="updateIttenWidget('${k}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${k === activeKey ? 'bg-ink text-white border-ink' : 'bg-canvas text-ink border-line hover:bg-gray-100'}">
+                  ${v.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 items-center">
+            <!-- Живой мини-постер -->
+            <div class="rounded-xl p-6 transition-all duration-300 border border-black/5 shadow-sm flex flex-col justify-between min-h-[240px]" style="background:${p.bg}; color:${p.text};">
+              <div class="flex items-center justify-between text-xs font-semibold opacity-80" style="color:${p.muted};">
+                <span>18–19 ИЮЛЯ · ПАРК</span>
+                <span>16+</span>
+              </div>
+              <div class="my-6">
+                <div class="text-3xl font-extrabold tracking-tight leading-none">SOUNDWAVE</div>
+                <div class="text-xl font-bold mt-1" style="color:${p.accent};">2027</div>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t" style="border-color:${p.card};">
+                <span class="text-xs" style="color:${p.muted};">3 сцены · 24 артиста</span>
+                <span class="px-4 py-2 rounded-lg text-xs font-bold" style="background:${p.accent}; color:${p.accentText};">Билеты →</span>
+              </div>
+            </div>
+
+            <!-- Разбор пропорций -->
+            <div class="space-y-4">
+              <div class="text-sm text-muted leading-relaxed">${p.desc}</div>
+              <div class="h-8 w-full rounded-lg overflow-hidden flex border border-line">
+                <div style="width:60%; background:${p.bg};" class="h-full flex items-center justify-center text-[11px] font-bold" title="60% Фон">
+                  <span style="color:${p.text};">60%</span>
+                </div>
+                <div style="width:30%; background:${p.card};" class="h-full flex items-center justify-center text-[11px] font-bold" title="30% Блоки">
+                  <span style="color:${p.text};">30%</span>
+                </div>
+                <div style="width:10%; background:${p.accent};" class="h-full flex items-center justify-center text-[11px] font-bold" title="10% Акцент">
+                  <span style="color:${p.accentText};">10%</span>
+                </div>
+              </div>
+              <p class="text-xs text-muted">Обрати внимание: композиция постера вообще не меняется, но смена цветовой схемы полностью меняет настроение фестиваля.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateIttenWidget(key) {
+      const container = document.getElementById('itten-widget');
+      if (container) {
+        container.outerHTML = renderIttenWidget(key);
+      }
+    }
+
+    let gridOverlayVisible = true;
+    function renderGrid12Widget() {
+      return `
+        <div id="grid12-widget" class="rounded-2xl border border-line bg-white p-5 sm:p-6 my-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-accent">Интерактив · Веб-сетка</span>
+              <h4 class="text-base font-bold text-ink mt-0.5">Посмотри, как 12 колонок держат лендинг</h4>
+            </div>
+            <button onclick="toggleGrid12Widget()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${gridOverlayVisible ? 'bg-accent text-white border-accent' : 'bg-canvas text-ink border-line hover:bg-gray-100'}">
+              ${gridOverlayVisible ? 'Скрыть 12 колонок' : 'Показать 12 колонок'}
+            </button>
+          </div>
+          <div class="relative rounded-xl border border-line bg-canvas p-5 overflow-hidden">
+            <!-- Оверлей 12 колонок -->
+            <div class="absolute inset-0 px-5 grid grid-cols-12 gap-2 pointer-events-none transition-opacity duration-200 ${gridOverlayVisible ? 'opacity-100' : 'opacity-0'}">
+              ${Array(12).fill('<div class="bg-blue-500/10 border-x border-blue-500/15 h-full"></div>').join('')}
+            </div>
+            <!-- Контент лендинга -->
+            <div class="relative z-10 space-y-4">
+              <div class="grid grid-cols-12 gap-2 items-center bg-white/90 border border-line rounded-lg p-3">
+                <div class="col-span-3 font-bold text-xs text-ink">LOGO</div>
+                <div class="col-span-6 flex justify-center gap-3 text-[11px] text-muted"><span>О нас</span><span>Курсы</span><span>Отзывы</span></div>
+                <div class="col-span-3 text-right"><span class="px-2.5 py-1 rounded bg-ink text-white text-[10px] font-semibold">Войти</span></div>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-12 sm:col-span-4 bg-white/90 border border-line rounded-lg p-3">
+                  <div class="text-xs font-bold text-ink">4 колонки</div>
+                  <div class="text-[11px] text-muted mt-1">Карточка 1</div>
+                </div>
+                <div class="col-span-12 sm:col-span-4 bg-white/90 border border-line rounded-lg p-3">
+                  <div class="text-xs font-bold text-ink">4 колонки</div>
+                  <div class="text-[11px] text-muted mt-1">Карточка 2</div>
+                </div>
+                <div class="col-span-12 sm:col-span-4 bg-white/90 border border-line rounded-lg p-3">
+                  <div class="text-xs font-bold text-ink">4 колонки</div>
+                  <div class="text-[11px] text-muted mt-1">Карточка 3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleGrid12Widget() {
+      gridOverlayVisible = !gridOverlayVisible;
+      const el = document.getElementById('grid12-widget');
+      if (el) el.outerHTML = renderGrid12Widget();
+    }
+
+    // =========================================================================
+    // 6. РЕНДЕР СТРАНИЦ
+    // =========================================================================
+
+    function getNextLessonLink() {
+      if (STATE.lastVisited) return STATE.lastVisited;
+      const firstUnfinished = LESSONS.find((l) => !STATE.theoryDone[l.id] || !STATE.practiceDone[l.id]);
+      if (firstUnfinished) {
+        return !STATE.theoryDone[firstUnfinished.id] ? `#/theory/${firstUnfinished.id}` : `#/practice/${firstUnfinished.id}`;
+      }
+      return '#/theory/1';
+    }
+
+    // --- 6.1. ГЛАВНАЯ СТРАНИЦА (ОБЗОР КУРСА) ---
+    function renderHome() {
+      const { totalLessons, theoryCount, practiceCount, percent } = getStats();
+      const continueUrl = getNextLessonLink();
+
+      return `
+        <div class="space-y-8">
+          <!-- Hero-шапка курса -->
+          <section class="bg-white border border-line rounded-2xl p-6 sm:p-8 lg:p-10">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-accent border border-blue-200">5–9 классы</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-canvas text-muted border border-line">68 ак. часов · 34 занятия</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-canvas text-muted border border-line">Инструмент: Figma</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-ink max-w-3xl leading-tight">
+              Графический и веб-дизайн: от первых фигур до собственного бренда и сайта
+            </h1>
+            <p class="text-muted text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
+              Пошаговый онлайн-курс без воды. В каждом занятии — наглядная теория со схемами, мини-квиз и практическое задание в Figma. В финале ты соберёшь собственный бренд и кликабельный лендинг.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 mt-6">
+              <a href="${continueUrl}" class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                ${percent > 0 ? 'Продолжить обучение' : 'Начать с 1-го урока'}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a href="#/theory" class="px-5 py-2.5 rounded-xl bg-white hover:bg-gray-50 text-ink border border-line text-sm font-medium transition-colors">
+                Каталог теории
+              </a>
+              <a href="#/practice" class="px-5 py-2.5 rounded-xl bg-white hover:bg-gray-50 text-ink border border-line text-sm font-medium transition-colors">
+                Все практики
+              </a>
+            </div>
+          </section>
+
+          <!-- Дашборд прогресса -->
+          <section class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-line rounded-2xl p-5">
+              <div class="text-xs font-medium text-muted uppercase tracking-wider">Общий прогресс</div>
+              <div class="flex items-baseline justify-between mt-2">
+                <div class="text-3xl font-bold text-ink">${percent}%</div>
+                <div class="text-xs text-muted">${theoryCount + practiceCount} из ${totalLessons * 2} этапов</div>
+              </div>
+              <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden mt-3">
+                <div class="h-full bg-accent rounded-full transition-all duration-300" style="width:${percent}%"></div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-line rounded-2xl p-5">
+              <div class="text-xs font-medium text-muted uppercase tracking-wider">Теория изучена</div>
+              <div class="flex items-baseline justify-between mt-2">
+                <div class="text-3xl font-bold text-ink">${theoryCount} <span class="text-lg font-normal text-muted">/ ${totalLessons}</span></div>
+                <a href="#/theory" class="text-xs font-semibold text-accent hover:underline">Открыть →</a>
+              </div>
+              <p class="text-xs text-muted mt-3">Конспекты, SVG-схемы и интерактивы</p>
+            </div>
+
+            <div class="bg-white border border-line rounded-2xl p-5">
+              <div class="text-xs font-medium text-muted uppercase tracking-wider">Практики сдано</div>
+              <div class="flex items-baseline justify-between mt-2">
+                <div class="text-3xl font-bold text-ink">${practiceCount} <span class="text-lg font-normal text-muted">/ ${totalLessons}</span></div>
+                <a href="#/practice" class="text-xs font-semibold text-accent hover:underline">Открыть →</a>
+              </div>
+              <p class="text-xs text-muted mt-3">Квизы, чек-листы и ссылки на Figma</p>
+            </div>
+          </section>
+
+          <!-- Сетка из 6 модулей -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold text-ink tracking-tight">Программа курса · 6 модулей</h2>
+              <span class="text-xs text-muted">34 занятия по 2 ак. часа</span>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${MODULES.map((m) => {
+                const ms = getModuleStats(m.id);
+                const firstLesson = LESSONS.find((l) => l.moduleId === m.id);
+                return `
+                  <div class="bg-white border border-line rounded-2xl p-5 flex flex-col justify-between hover:border-gray-300 transition-colors">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${m.tagBg} ${m.tagText} ${m.tagBorder}">Модуль ${m.id}</span>
+                        <span class="text-xs text-muted">${m.hours} ч · ${m.lessonsCount} зан.</span>
+                      </div>
+                      <h3 class="text-base font-bold text-ink mb-2">${m.title}</h3>
+                      <p class="text-xs text-muted leading-relaxed mb-4">${m.desc}</p>
+                    </div>
+                    <div>
+                      <div class="flex items-center justify-between text-[11px] text-muted mb-1.5">
+                        <span>Прогресс модуля</span>
+                        <span class="font-semibold text-ink">${ms.percent}%</span>
+                      </div>
+                      <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-accent rounded-full" style="width:${ms.percent}%"></div>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <a href="#/theory/${firstLesson.id}" class="flex-1 text-center py-2 rounded-lg bg-canvas hover:bg-gray-100 border border-line text-xs font-semibold text-ink transition-colors">
+                          Теория
+                        </a>
+                        <a href="#/practice/${firstLesson.id}" class="flex-1 text-center py-2 rounded-lg bg-canvas hover:bg-gray-100 border border-line text-xs font-semibold text-ink transition-colors">
+                          Практика
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- 6.2. КАТАЛОГ ТЕОРИИ ---
+    function renderTheoryCatalog() {
+      const filtered = LESSONS.filter((l) => {
+        const matchMod = theoryFilterModule === 'all' || l.moduleId === Number(theoryFilterModule);
+        const q = theorySearchQuery.trim().toLowerCase();
+        const matchSearch = !q || l.title.toLowerCase().includes(q) || l.goal.toLowerCase().includes(q);
+        return matchMod && matchSearch;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Теория курса</h1>
+              <p class="text-sm text-muted mt-1">34 структурированных урока с SVG-схемами, правилами и интерактивами.</p>
+            </div>
+            <div class="w-full sm:w-64">
+              <input type="text" value="${theorySearchQuery}" oninput="setTheorySearch(this.value)" placeholder="Поиск по темам..." class="w-full px-3.5 py-2 rounded-xl border border-line bg-white text-sm focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <!-- Фильтры по модулям -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setTheoryModule('all')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${theoryFilterModule === 'all' ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-line hover:bg-gray-50'}">
+              Все модули (34)
+            </button>
+            ${MODULES.map((m) => `
+              <button onclick="setTheoryModule(${m.id})" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${Number(theoryFilterModule) === m.id ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-line hover:bg-gray-50'}">
+                М${m.id}: ${m.short}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Список уроков -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map((l) => {
+              const mod = MODULES.find((m) => m.id === l.moduleId);
+              const done = !!STATE.theoryDone[l.id];
+              return `
+                <a href="#/theory/${l.id}" class="group bg-white border border-line rounded-2xl p-5 flex flex-col justify-between hover:border-accent transition-colors">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${mod.tagBg} ${mod.tagText} ${mod.tagBorder}">Занятие ${l.id}</span>
+                      ${done
+                        ? '<span class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">✓ Прочитано</span>'
+                        : '<span class="text-[11px] text-muted">' + l.duration + '</span>'}
+                    </div>
+                    <h3 class="text-sm font-bold text-ink group-hover:text-accent transition-colors mb-1.5">${l.title}</h3>
+                    <p class="text-xs text-muted line-clamp-2 leading-relaxed">${l.goal}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-medium text-accent">
+                    <span>Читать теорию</span>
+                    <span>→</span>
+                  </div>
+                </a>
+              `;
+            }).join('')}
+          </div>
+          ${filtered.length === 0 ? '<div class="text-center py-12 text-sm text-muted bg-white rounded-2xl border border-line">Ничего не найдено по вашему запросу.</div>' : ''}
+        </div>
+      `;
+    }
+
+    function setTheoryModule(val) { theoryFilterModule = val; render(); }
+    function setTheorySearch(val) { theorySearchQuery = val; render(); }
+
+    // --- 6.3. ОТДЕЛЬНАЯ СТРАНИЦА ТЕОРИИ УРОКА ---
+    function renderTheoryLesson(id) {
+      const lesson = LESSONS.find((l) => l.id === id);
+      if (!lesson) return renderTheoryCatalog();
+      const mod = MODULES.find((m) => m.id === lesson.moduleId);
+      const isDone = !!STATE.theoryDone[lesson.id];
+      const prevLesson = LESSONS.find((l) => l.id === id - 1);
+      const nextLesson = LESSONS.find((l) => l.id === id + 1);
+
+      STATE.lastVisited = `#/theory/${id}`;
+      saveState();
+
+      return `
+        <article class="space-y-6">
+          <!-- Хлебные крошки -->
+          <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <a href="#/" class="hover:text-ink">Обзор</a>
+            <span>/</span>
+            <a href="#/theory" class="hover:text-ink">Теория</a>
+            <span>/</span>
+            <span class="text-ink font-medium">Модуль ${mod.id} · Занятие ${lesson.id}</span>
+          </div>
+
+          <!-- Шапка урока -->
+          <div class="bg-white border border-line rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${mod.tagBg} ${mod.tagText} ${mod.tagBorder}">Модуль ${mod.id}: ${mod.short}</span>
+                <span class="text-xs text-muted">Занятие ${lesson.id} из 34 · ${lesson.duration}</span>
+              </div>
+              <a href="#/practice/${lesson.id}" class="text-xs font-semibold text-accent hover:underline">Перейти сразу к практике →</a>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">${lesson.title}</h1>
+            <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed"><strong class="text-ink font-semibold">Цель занятия:</strong> ${lesson.goal}</p>
+          </div>
+
+          <!-- SVG-схема -->
+          ${lesson.diagram && SVG_DIAGRAMS[lesson.diagram] ? `
+            <div class="bg-white border border-line rounded-2xl p-4 sm:p-6">
+              <div class="text-xs font-semibold uppercase tracking-wider text-muted mb-3">Наглядная схема</div>
+              ${SVG_DIAGRAMS[lesson.diagram]}
+            </div>
+          ` : ''}
+
+          <!-- Блоки теории -->
+          <div class="grid gap-4">
+            ${lesson.theory.map((block, idx) => `
+              <div class="bg-white border border-line rounded-2xl p-6">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-7 h-7 rounded-lg bg-canvas border border-line text-xs font-bold text-ink flex items-center justify-center shrink-0 mt-0.5">
+                    0${idx + 1}
+                  </div>
+                  <div>
+                    <h2 class="text-base font-bold text-ink mb-1.5">${block.heading}</h2>
+                    <p class="text-sm text-gray-700 leading-relaxed">${block.text}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Интерактивный виджет (если есть в уроке) -->
+          ${lesson.widget === 'itten_interactive' ? renderIttenWidget('mono') : ''}
+          ${lesson.widget === 'grid_12_interactive' ? renderGrid12Widget() : ''}
+
+          <!-- Лайфхак / Запомни -->
+          <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 sm:p-6 flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center shrink-0 font-bold text-sm">!</div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Лайфхак · Запомни</div>
+              <p class="text-sm text-ink leading-relaxed">${lesson.lifehack}</p>
+            </div>
+          </div>
+
+          <!-- Действия внизу страницы -->
+          <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <button onclick="toggleTheoryDone(${lesson.id})" class="px-4 py-2.5 rounded-xl border text-sm font-semibold transition-colors ${isDone ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-white text-ink border-line hover:bg-gray-50'}">
+              ${isDone ? '✓ Теория прочитана' : 'Отметить теорию прочитанной'}
+            </button>
+            <a href="#/practice/${lesson.id}" class="px-6 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-semibold text-center transition-colors">
+              Перейти к практике этого занятия →
+            </a>
+          </div>
+
+          <!-- Навигация между уроками -->
+          <div class="flex items-center justify-between pt-2 text-xs font-medium text-muted">
+            ${prevLesson ? `<a href="#/theory/${prevLesson.id}" class="hover:text-ink">← Занятие ${prevLesson.id}: ${prevLesson.title}</a>` : '<span></span>'}
+            ${nextLesson ? `<a href="#/theory/${nextLesson.id}" class="hover:text-ink text-right">Занятие ${nextLesson.id}: ${nextLesson.title} →</a>` : '<span></span>'}
+          </div>
+        </article>
+      `;
+    }
+
+    function toggleTheoryDone(id) {
+      STATE.theoryDone[id] = !STATE.theoryDone[id];
+      saveState();
+      showToast(STATE.theoryDone[id] ? 'Теория отмечена прочитанной!' : 'Отметка снята', STATE.theoryDone[id] ? 'success' : 'default');
+      render();
+    }
+
+    // --- 6.4. КАТАЛОГ ПРАКТИКИ ---
+    function renderPracticeCatalog() {
+      const filtered = LESSONS.filter((l) => {
+        const matchMod = practiceFilterModule === 'all' || l.moduleId === Number(practiceFilterModule);
+        const isDone = !!STATE.practiceDone[l.id];
+        const matchStatus = practiceFilterStatus === 'all'
+          || (practiceFilterStatus === 'done' && isDone)
+          || (practiceFilterStatus === 'todo' && !isDone);
+        return matchMod && matchStatus;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Практика в Figma</h1>
+              <p class="text-sm text-muted mt-1">34 практических задания с брифами, мини-квизами, чек-листами и критериями оценки.</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-line">
+              ${[['all', 'Все'], ['todo', 'Не начато'], ['done', 'Выполнено']].map(([k, label]) => `
+                <button onclick="setPracticeStatus('${k}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${practiceFilterStatus === k ? 'bg-ink text-white' : 'text-muted hover:text-ink'}">
+                  ${label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPracticeModule('all')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${practiceFilterModule === 'all' ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-line hover:bg-gray-50'}">
+              Все модули (34)
+            </button>
+            ${MODULES.map((m) => `
+              <button onclick="setPracticeModule(${m.id})" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${Number(practiceFilterModule) === m.id ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-line hover:bg-gray-50'}">
+                М${m.id}: ${m.short}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map((l) => {
+              const mod = MODULES.find((m) => m.id === l.moduleId);
+              const done = !!STATE.practiceDone[l.id];
+              return `
+                <a href="#/practice/${l.id}" class="group bg-white border border-line rounded-2xl p-5 flex flex-col justify-between hover:border-accent transition-colors">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${mod.tagBg} ${mod.tagText} ${mod.tagBorder}">Практика ${l.id}</span>
+                      ${done
+                        ? '<span class="text-[11px] font-semibold text-emerald-600">✓ Сдано</span>'
+                        : '<span class="text-[11px] text-muted">' + l.practice.time + '</span>'}
+                    </div>
+                    <h3 class="text-sm font-bold text-ink group-hover:text-accent transition-colors mb-1.5">${l.practice.title}</h3>
+                    <p class="text-xs text-muted">Фрейм: ${l.practice.frameSize}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-medium text-accent">
+                    <span>Открыть задание</span>
+                    <span>→</span>
+                  </div>
+                </a>
+              `;
+            }).join('')}
+          </div>
+          ${filtered.length === 0 ? '<div class="text-center py-12 text-sm text-muted bg-white rounded-2xl border border-line">Нет заданий по выбранному фильтру.</div>' : ''}
+        </div>
+      `;
+    }
+
+    function setPracticeModule(val) { practiceFilterModule = val; render(); }
+    function setPracticeStatus(val) { practiceFilterStatus = val; render(); }
+
+    // --- 6.5. ОТДЕЛЬНАЯ СТРАНИЦА ПРАКТИКИ УРОКА ---
+    function renderPracticeLesson(id) {
+      const lesson = LESSONS.find((l) => l.id === id);
+      if (!lesson) return renderPracticeCatalog();
+      const mod = MODULES.find((m) => m.id === lesson.moduleId);
+      const p = lesson.practice;
+      const isDone = !!STATE.practiceDone[lesson.id];
+      const savedLink = STATE.submissions[lesson.id] || '';
+      const savedChecks = STATE.checklists[lesson.id] || {};
+      const savedQuiz = STATE.quizAnswers[lesson.id] || {};
+
+      STATE.lastVisited = `#/practice/${id}`;
+      saveState();
+
+      return `
+        <div class="space-y-6">
+          <!-- Хлебные крошки -->
+          <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <a href="#/" class="hover:text-ink">Обзор</a>
+            <span>/</span>
+            <a href="#/practice" class="hover:text-ink">Практика</a>
+            <span>/</span>
+            <span class="text-ink font-medium">Занятие ${lesson.id}</span>
+          </div>
+
+          <!-- Карточка брифа -->
+          <section class="bg-white border border-line rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${mod.tagBg} ${mod.tagText} ${mod.tagBorder}">Практикум · Занятие ${lesson.id}</span>
+              <a href="#/theory/${lesson.id}" class="text-xs font-semibold text-muted hover:text-ink">← Вернуться к теории</a>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">${p.title}</h1>
+            <div class="grid sm:grid-cols-3 gap-3 mt-5 pt-5 border-t border-gray-100">
+              <div class="bg-canvas border border-line rounded-xl p-3">
+                <div class="text-[11px] text-muted uppercase font-semibold">Размер фрейма</div>
+                <div class="text-sm font-semibold text-ink mt-0.5">${p.frameSize}</div>
+              </div>
+              <div class="bg-canvas border border-line rounded-xl p-3">
+                <div class="text-[11px] text-muted uppercase font-semibold">Инструменты Figma</div>
+                <div class="text-sm font-semibold text-ink mt-0.5">${p.tools}</div>
+              </div>
+              <div class="bg-canvas border border-line rounded-xl p-3">
+                <div class="text-[11px] text-muted uppercase font-semibold">Время на работу</div>
+                <div class="text-sm font-semibold text-ink mt-0.5">${p.time}</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Интерактивный мини-квиз -->
+          <section class="bg-white border border-line rounded-2xl p-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Шаг 1 · Разминка перед Figma</div>
+            <h2 class="text-lg font-bold text-ink mb-4">Мини-квиз по теме урока</h2>
+            <div class="space-y-5">
+              ${p.quiz.map((item, qIdx) => {
+                const chosen = savedQuiz[qIdx];
+                const isAnswered = chosen !== undefined;
+                return `
+                  <div class="p-4 rounded-xl bg-canvas border border-line">
+                    <div class="text-sm font-semibold text-ink mb-3">${qIdx + 1}. ${item.q}</div>
+                    <div class="grid gap-2">
+                      ${item.options.map((opt, oIdx) => {
+                        let btnStyle = 'bg-white border-line text-ink hover:border-gray-300';
+                        if (isAnswered) {
+                          if (oIdx === item.correct) btnStyle = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+                          else if (oIdx === chosen) btnStyle = 'bg-red-50 border-red-300 text-red-800';
+                          else btnStyle = 'bg-white border-line text-muted opacity-70';
+                        }
+                        return `
+                          <button onclick="answerQuiz(${lesson.id}, ${qIdx}, ${oIdx})" class="text-left px-3.5 py-2.5 rounded-lg border text-sm transition-colors ${btnStyle}">
+                            ${opt}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                    ${isAnswered ? `
+                      <div class="mt-3 text-xs ${chosen === item.correct ? 'text-emerald-700' : 'text-red-700'} font-medium">
+                        ${chosen === item.correct ? '✓ Верно! ' : '✕ Не совсем. '} ${item.exp}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Пошаговый чек-лист -->
+          <section class="bg-white border border-line rounded-2xl p-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Шаг 2 · Работа в Figma</div>
+            <h2 class="text-lg font-bold text-ink mb-4">Пошаговый чек-лист выполнения</h2>
+            <div class="space-y-2.5">
+              ${p.steps.map((step, sIdx) => {
+                const checked = !!savedChecks[sIdx];
+                return `
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${checked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-canvas border-line hover:border-gray-300'}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStepCheck(${lesson.id}, ${sIdx})" class="mt-0.5 w-4 h-4 rounded accent-blue-600 cursor-pointer" />
+                    <span class="text-sm leading-relaxed ${checked ? 'line-through text-muted' : 'text-ink'}">${step}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Критерии оценивания -->
+          <section class="bg-white border border-line rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-ink mb-4">Критерии оценки (максимум 10 баллов)</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-line text-xs text-muted uppercase">
+                    <th class="py-2.5 pr-4 font-semibold">Критерий</th>
+                    <th class="py-2.5 pr-4 font-semibold">Что проверяется</th>
+                    <th class="py-2.5 text-right font-semibold">Баллы</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  ${p.rubric.map(([name, desc, pts]) => `
+                    <tr>
+                      <td class="py-3 pr-4 font-semibold text-ink">${name}</td>
+                      <td class="py-3 pr-4 text-muted">${desc}</td>
+                      <td class="py-3 text-right font-bold text-ink">0–${pts}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Блок сдачи работы -->
+          <section class="bg-white border border-line rounded-2xl p-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Шаг 3 · Сдача работы</div>
+            <h2 class="text-lg font-bold text-ink mb-3">Ссылка на макет в Figma</h2>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="figma-link-input" type="url" value="${savedLink}" placeholder="https://www.figma.com/file/..." class="flex-1 px-4 py-2.5 rounded-xl border border-line bg-canvas text-sm focus:outline-none focus:border-accent focus:bg-white" />
+              <button onclick="submitPractice(${lesson.id})" class="px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors ${isDone ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-accent hover:bg-accentHover text-white'}">
+                ${isDone ? '✓ Обновить и сохранить' : 'Сдать практику'}
+              </button>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+              <a href="#/theory/${lesson.id}" class="text-sm font-medium text-muted hover:text-ink">← Вернуться к теории</a>
+              ${lesson.id < 34 ? `<a href="#/theory/${lesson.id + 1}" class="text-sm font-semibold text-accent hover:underline">Следующее занятие (${lesson.id + 1}) →</a>` : `<a href="#/project" class="text-sm font-semibold text-accent hover:underline">На страницу Итогового проекта →</a>`}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function answerQuiz(lessonId, qIdx, oIdx) {
+      if (!STATE.quizAnswers[lessonId]) STATE.quizAnswers[lessonId] = {};
+      STATE.quizAnswers[lessonId][qIdx] = oIdx;
+      saveState();
+      render();
+    }
+
+    function toggleStepCheck(lessonId, sIdx) {
+      if (!STATE.checklists[lessonId]) STATE.checklists[lessonId] = {};
+      STATE.checklists[lessonId][sIdx] = !STATE.checklists[lessonId][sIdx];
+      saveState();
+      render();
+    }
+
+    function submitPractice(lessonId) {
+      const input = document.getElementById('figma-link-input');
+      if (input) STATE.submissions[lessonId] = input.value.trim();
+      STATE.practiceDone[lessonId] = true;
+      saveState();
+      showToast('Практика отмечена выполненной!', 'success');
+      render();
+    }
+
+    // --- 6.6. СТРАНИЦА «ИТОГОВЫЙ ПРОЕКТ» ---
+    function renderProjectPage() {
+      const projectLessons = LESSONS.filter((l) => l.moduleId === 6);
+      const idea = PROJECT_IDEAS[currentIdeaIndex];
+
+      return `
+        <div class="space-y-8">
+          <section class="bg-white border border-line rounded-2xl p-6 sm:p-8">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300">Модуль 6 · 12 ак. часов</span>
+            <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mt-3">Итоговый проект: собственный бренд + кликабельный сайт</h1>
+            <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl leading-relaxed">
+              Финальная работа, которая объединяет всё, чему ты научился за 68 часов. На выходе у тебя будет логотип, фирменный стиль, лендинг на 5 блоков (десктоп + мобилка) и оформленный кейс для портфолио.
+            </p>
+          </section>
+
+          <!-- Генератор идеи бренда -->
+          <section class="bg-white border border-line rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-accent">Интерактив · Помощник старта</div>
+                <h2 class="text-xl font-bold text-ink mt-0.5">Генератор темы и брифа</h2>
+              </div>
+              <button onclick="generateRandomIdea()" class="px-4 py-2.5 rounded-xl bg-ink hover:bg-accent text-white text-sm font-semibold transition-colors">
+                Сгенерировать идею бренда ↻
+              </button>
+            </div>
+            <div class="rounded-xl border border-line bg-canvas p-5 sm:p-6 grid sm:grid-cols-2 gap-4">
+              <div>
+                <div class="text-xs text-muted uppercase font-semibold">Название и ниша</div>
+                <div class="text-xl font-bold text-ink mt-1">${idea.name}</div>
+                <div class="text-sm text-gray-700 mt-0.5">${idea.niche}</div>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div><span class="text-muted">Аудитория:</span> <strong class="text-ink">${idea.audience}</strong></div>
+                <div><span class="text-muted">Характер:</span> <strong class="text-ink">${idea.vibe}</strong></div>
+                <div><span class="text-muted">Кнопка (CTA):</span> <span class="px-2 py-0.5 rounded bg-blue-50 text-accent font-semibold text-xs">${idea.cta}</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SVG-схема структуры лендинга -->
+          <section class="bg-white border border-line rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-ink mb-1">Архитектура итогового лендинга (5 блоков)</h2>
+            <p class="text-xs text-muted mb-4">Собирай сайт строго по этой последовательности — так у тебя не будет ступора перед пустым экраном.</p>
+            ${SVG_DIAGRAMS.landing_anatomy}
+          </section>
+
+          <!-- Дорожная карта из 6 этапов -->
+          <section>
+            <h2 class="text-xl font-bold text-ink mb-4">Дорожная карта: 6 шагов к защите</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${projectLessons.map((l, idx) => {
+                const done = !!STATE.practiceDone[l.id];
+                return `
+                  <div class="bg-white border border-line rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-accent">ЭТАП 0${idx + 1}</span>
+                        ${done ? '<span class="text-xs font-semibold text-emerald-600">✓ Готово</span>' : '<span class="text-xs text-muted">Занятие ' + l.id + '</span>'}
+                      </div>
+                      <h3 class="text-sm font-bold text-ink mb-1.5">${l.title.replace('Итоговый проект: ', '')}</h3>
+                      <p class="text-xs text-muted leading-relaxed">${l.goal}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
+                      <a href="#/theory/${l.id}" class="flex-1 text-center py-1.5 rounded-lg bg-canvas border border-line text-xs font-semibold text-ink hover:bg-gray-100">Теория</a>
+                      <a href="#/practice/${l.id}" class="flex-1 text-center py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accentHover">Практика</a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Чек-лист готовности к 3-минутной защите -->
+          <section class="bg-white border border-line rounded-2xl p-6">
+            <h2 class="text-lg font-bold text-ink mb-1">Чек-лист готовности к 3-минутной защите</h2>
+            <p class="text-xs text-muted mb-4">Отметь все пункты перед финальным выступлением.</p>
+            <div class="space-y-2">
+              ${DEFENSE_ITEMS.map((item, idx) => {
+                const checked = !!STATE.defenseChecklist[idx];
+                return `
+                  <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${checked ? 'bg-emerald-50/50 border-emerald-200' : 'bg-canvas border-line hover:border-gray-300'}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDefenseCheck(${idx})" class="mt-0.5 w-4 h-4 rounded accent-blue-600" />
+                    <span class="text-sm ${checked ? 'line-through text-muted' : 'text-ink'}">${item}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function generateRandomIdea() {
+      let next = Math.floor(Math.random() * PROJECT_IDEAS.length);
+      if (next === currentIdeaIndex) next = (next + 1) % PROJECT_IDEAS.length;
+      currentIdeaIndex = next;
+      render();
+    }
+
+    function toggleDefenseCheck(idx) {
+      STATE.defenseChecklist[idx] = !STATE.defenseChecklist[idx];
+      saveState();
+      render();
+    }
+
+    // --- 6.7. БОКОВАЯ ПАНЕЛЬ УРОКОВ ---
+    function renderSidebar(mode, activeId) {
+      const sidebar = document.getElementById('lesson-sidebar');
+      const mobileBtn = document.getElementById('mobile-sidebar-btn');
+
+      if (!mode) {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('lg:block');
+        mobileBtn.classList.add('hidden');
+        return;
+      }
+
+      sidebar.classList.add('lg:block');
+      mobileBtn.classList.remove('hidden');
+
+      sidebar.innerHTML = `
+        <div class="flex items-center justify-between lg:hidden mb-4 pb-3 border-b border-line">
+          <span class="font-bold text-sm text-ink">Все 34 занятия</span>
+          <button onclick="toggleMobileSidebar(true)" class="p-1 text-muted hover:text-ink">✕</button>
+        </div>
+        <div class="space-y-5 pb-8">
+          ${MODULES.map((m) => {
+            const modLessons = LESSONS.filter((l) => l.moduleId === m.id);
+            return `
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2 px-2">М${m.id} · ${m.short}</div>
+                <div class="space-y-0.5">
+                  ${modLessons.map((l) => {
+                    const isActive = l.id === activeId;
+                    const isDone = mode === 'theory' ? !!STATE.theoryDone[l.id] : !!STATE.practiceDone[l.id];
+                    return `
+                      <a href="#/${mode}/${l.id}" onclick="toggleMobileSidebar(true)" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs transition-colors ${isActive ? 'bg-blue-50 text-accent font-semibold' : 'text-gray-700 hover:bg-gray-100'}">
+                        <span class="truncate">${l.id}. ${l.title}</span>
+                        ${isDone ? '<span class="text-emerald-600 font-bold shrink-0">✓</span>' : ''}
+                      </a>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. HASH-РОУТЕР И ИНИЦИАЛИЗАЦИЯ
+    // =========================================================================
+
+    function updateActiveNav(section) {
+      document.querySelectorAll('.nav-link').forEach((el) => {
+        const isCurrent = el.dataset.nav === section;
+        el.classList.toggle('bg-gray-100', isCurrent);
+        el.classList.toggle('text-ink', isCurrent);
+        el.classList.toggle('text-muted', !isCurrent);
+        el.classList.toggle('hover:text-ink', !isCurrent);
+        el.classList.toggle('hover:bg-gray-50', !isCurrent);
+      });
+    }
+
+    function render() {
+      const hash = window.location.hash || '#/';
+      const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      const app = document.getElementById('app');
+
+      // Закрыть мобильное меню при переходе
+      document.getElementById('mobile-nav-menu').classList.add('hidden');
+
+      let html = '';
+      if (parts.length === 0) {
+        updateActiveNav('home');
+        renderSidebar(null, null);
+        html = renderHome();
+      } else if (parts[0] === 'theory') {
+        updateActiveNav('theory');
+        if (parts[1]) {
+          const id = Number(parts[1]);
+          renderSidebar('theory', id);
+          html = renderTheoryLesson(id);
+        } else {
+          renderSidebar(null, null);
+          html = renderTheoryCatalog();
+        }
+      } else if (parts[0] === 'practice') {
+        updateActiveNav('practice');
+        if (parts[1]) {
+          const id = Number(parts[1]);
+          renderSidebar('practice', id);
+          html = renderPracticeLesson(id);
+        } else {
+          renderSidebar(null, null);
+          html = renderPracticeCatalog();
+        }
+      } else if (parts[0] === 'project') {
+        updateActiveNav('project');
+        renderSidebar(null, null);
+        html = renderProjectPage();
+      } else {
+        updateActiveNav('home');
+        renderSidebar(null, null);
+        html = renderHome();
+      }
+
+      app.innerHTML = html;
+      updateHeaderProgress();
+    }
+
+    window.addEventListener('hashchange', () => {
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
